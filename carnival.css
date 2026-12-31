@@ -151,9 +151,10 @@
 /* ---------- 6. the colour board: wooden beads that slide along two strings ---------- */
 .beads { --field: var(--cloud); --on: var(--navy); overflow-x: clip; padding-block: clamp(100px, 11 * var(--vw), 170px) clamp(56px, 7 * var(--vw), 110px) !important; }
 .beads ul { --b: calc(11.4 * var(--vw)); display: grid; grid-template-columns: repeat(6, var(--b)); justify-content: center; gap: calc(3.6 * var(--vw)) calc(3.4 * var(--vw)); }
-.beads li { --from: -1; --j: 0; position: relative; display: grid; justify-items: center; align-content: start; gap: .7em; transform: translateX(calc(var(--from) * (1 - clamp(0, (var(--p, 1) * 3.4 - .3 - var(--j) * .045), 1)) * 104vw)); }
+.beads li { --from: -1; --j: 0; position: relative; display: grid; justify-items: center; align-content: start; gap: .7em; transform: translateX(calc(var(--from) * (1 - clamp(0, (var(--p, 1) * 3.8 - .35 - var(--j) * .045), 1)) * 104vw)); }
 .beads li:nth-child(n + 7) { --from: 1; }
-.beads li:nth-child(6n + 2) { --j: 1; } .beads li:nth-child(6n + 3) { --j: 2; } .beads li:nth-child(6n + 4) { --j: 3; } .beads li:nth-child(6n + 5) { --j: 4; } .beads li:nth-child(6n) { --j: 5; }
+/* the bead with the longest way leads, so they never bump into each other on the string */
+.beads li:is(:nth-child(1), :nth-child(12)) { --j: 5; } .beads li:is(:nth-child(2), :nth-child(11)) { --j: 4; } .beads li:is(:nth-child(3), :nth-child(10)) { --j: 3; } .beads li:is(:nth-child(4), :nth-child(9)) { --j: 2; } .beads li:is(:nth-child(5), :nth-child(8)) { --j: 1; }
 .beads li:nth-child(6n + 1)::before { content: ""; position: absolute; left: -100vw; width: 300vw; top: calc(var(--b) * .5 - 2px); height: 4px; background: repeating-linear-gradient(90deg, #7a4a1e 0 9px, #c98f4c 9px 15px); }
 .bead { position: relative; width: var(--b); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(ellipse 13% 20% at 0% 50%, #2b1628 92%, #0000), radial-gradient(ellipse 13% 20% at 100% 50%, #2b1628 92%, #0000), radial-gradient(circle at 34% 26%, #ffffffd9 0 6%, #ffffff4d 13%, #0000 27%), radial-gradient(circle at 62% 84%, #00000059, #0000 58%), var(--c);
@@ -165,6 +166,7 @@
   .beads ul { --b: 23vw; grid-template-columns: repeat(3, var(--b)); gap: 7vw 8vw; }
   .beads li:nth-child(3n + 1)::before { content: ""; position: absolute; left: -100vw; width: 300vw; top: calc(var(--b) * .5 - 2px); height: 4px; background: repeating-linear-gradient(90deg, #7a4a1e 0 9px, #c98f4c 9px 15px); }
   .beads li:nth-child(n) { --from: -1; } .beads li:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(10), :nth-child(11), :nth-child(12)) { --from: 1; }
+  .beads li:is(:nth-child(1), :nth-child(7), :nth-child(6), :nth-child(12)) { --j: 2; } .beads li:nth-child(3n + 2) { --j: 1; } .beads li:is(:nth-child(3), :nth-child(9), :nth-child(4), :nth-child(10)) { --j: 0; }
 }
 
 /* ---------- 7. worn ---------- */
