@@ -126,6 +126,17 @@
         addEventListener('pointercancel', end);
       });
     });
+    /* a rail that is wider than the window can be pulled sideways */
+    $$('.rail').forEach((rail) => rail.addEventListener('pointerdown', (e) => {
+      if (e.button || rail.scrollWidth <= rail.clientWidth || e.clientY > rail.getBoundingClientRect().top + rail.clientHeight) return;
+      e.preventDefault();
+      const grip = e.clientX + rail.scrollLeft;
+      const pull = (m) => { rail.scrollLeft = grip - m.clientX; };
+      const drop = () => { removeEventListener('pointermove', pull); removeEventListener('pointerup', drop); removeEventListener('pointercancel', drop); };
+      addEventListener('pointermove', pull);
+      addEventListener('pointerup', drop);
+      addEventListener('pointercancel', drop);
+    }));
     /* matchboxes tilt towards the pointer */
     $$('.box').forEach((box) => {
       box.addEventListener('pointermove', (e) => {

@@ -74,6 +74,7 @@
 .run__title img { position: absolute; filter: var(--drop); }
 .lot { position: relative; flex: none; width: calc(min(73svh, 50vw) * var(--ar)); rotate: var(--r, 0deg); translate: 0 var(--dy, 0); }
 .lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8vw, 1.6rem); padding-inline: 1.3em; white-space: nowrap; }
+.lot .woven small { display: block; margin-top: .28em; font-size: .74em; font-weight: 500; }
 .lot:hover .woven { scale: 1.12; }
 .lot__bit { position: absolute; z-index: 6; filter: var(--drop); transform: translateX(calc((.5 - var(--p, .5)) * var(--f, 0) * 1vw)); pointer-events: none; }
 .lot .petal { --fh: 108%; } .lot .aura { --fh: 112%; --fx: 2%; } .lot .raat { --fh: 78%; --fx: -2%; --aw: 52cqw; } .lot .carnival { --fh: 92%; --aw: 54cqw; }
@@ -105,7 +106,12 @@
 .on .walk__say, .on .walk__row { will-change: transform; }
 .on .walk__row img { will-change: translate, rotate; }
 @media (max-width: 760px) { .walk__say { transform: translateX(calc(50vw - var(--p, .3) * 190vw)); } }
-@media (prefers-reduced-motion: reduce) { .walk__say { left: 3.4vw; font-size: 6.4vw; transform: none; } }
+@media (prefers-reduced-motion: reduce) {   /* nothing slides: all seven stand side by side */
+  .walk { height: 56vw; }
+  .walk__say { left: 3.4vw; font-size: 6.4vw; transform: none; }
+  .walk__row { width: 100%; height: min(76%, 36vw); justify-content: center; gap: 1.6vw; transform: none; }
+  .walk__row img { rotate: none; translate: none; }
+}
 @media (hover: hover) { .walk__row img:hover { scale: 1.08; filter: var(--lift); } }
 
 /* ---------- pattern pieces ---------- */
@@ -129,7 +135,9 @@
 .me .care.p { transform-origin: 50% 0; }
 .me .care p { font-size: clamp(1.05rem, calc(1.12 * var(--u)), 1.7rem); }
 .me .care h3 { font-size: clamp(1.5rem, calc(1.9 * var(--u)), 2.8rem); }
-@media (min-width: 761px) and (max-width: 1180px) { .me .sheet { --bh: 78 !important; } .me .care { --x: 60 !important; --w: 37 !important; } .me__doll { --x: 22 !important; --y: 34.6 !important; --w: 30 !important; } }
+@media (min-width: 761px) and (max-width: 1279px) { .me .sheet { --bh: 78 !important; } .me .care { --x: 60 !important; --w: 37 !important; } .me__doll { --x: 22 !important; --y: 34.6 !important; --w: 30 !important; } }
+@media (min-width: 761px) and (max-width: 860px) { .me .sheet { --bh: 85 !important; } .me__doll { --y: 41.6 !important; } }
+@media (max-width: 350px) { .me .sheet { --mbh: 318 !important; } }
 @media (max-width: 760px) {
   .me__say { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
   .me__say h2 { font-size: calc(14.5 * var(--u)); }
@@ -149,9 +157,10 @@
 .hang--dress img { width: 100%; filter: var(--drop); }
 .hanger { position: relative; z-index: 2; width: 58%; margin: -30px auto -7%; translate: 2% 0; overflow: visible; }
 @media (max-width: 1240px) {
-  .backstage .rail { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .backstage .rail { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #c98f4c transparent; }
   .backstage .rail::before { left: 0; width: 2160px; right: auto; }
   .backstage .tags { justify-content: flex-start; width: max-content; padding-bottom: 20px; }
   .backstage .hang { flex: 0 0 184px; }
   .backstage .hang--dress { flex: 0 0 210px; margin-inline: -30px; }
+  .backstage .tags > * { order: 2; } .backstage .tags > :first-child { order: 0; } .backstage .tags > :nth-child(3) { order: 1; }   /* a dress comes into view with the first tag */
 }

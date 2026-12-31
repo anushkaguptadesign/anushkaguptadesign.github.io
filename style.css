@@ -80,6 +80,8 @@ button { font: inherit; color: inherit; }
 .bar nav { display: flex; gap: clamp(4px, 1.4vw, 20px); font-weight: 650; font-size: 1.05rem; }
 .bar nav a { padding: 7px 12px 5px; white-space: nowrap; transition: background-color .2s, color .2s; }
 @media (max-width: 560px) { .home .bar__home span { display: none; } .bar__home { font-size: 1.1rem; } .bar nav a { padding-inline: 9px; } }
+@media (max-width: 374px) { .bar__home { gap: 6px; font-size: 1rem; } .bar nav a { padding-inline: 7px; } }
+@media (max-width: 345px) { .bar__home span { display: none; } }
 .bar nav a:hover, .bar nav a[aria-current] { background: var(--ink); color: var(--marigold); }
 .half { transform-box: view-box; transform-origin: 62px 30px; transition: transform .25s var(--spring); }
 .bar__home:hover .half--a { transform: rotate(-13deg); }
