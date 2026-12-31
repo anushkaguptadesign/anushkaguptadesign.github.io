@@ -4,7 +4,7 @@
 /* ---------- cover: the name, cut from my own cloth ---------- */
 .cover {
   --fi: clamp(6px, 1vw, 14px); --fw: clamp(16px, 2.4vw, 36px); --field: var(--marigold);
-  position: relative; height: calc(100svh - var(--bar-h)); min-height: 500px; container-type: size; overflow: hidden; background: var(--marigold);
+  position: relative; height: calc(100svh - var(--bar-h)); min-height: 430px; container-type: size; overflow: hidden; background: var(--marigold);
 }
 .cover::before, .cover::after { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: clamp(30px, 6.4vw, 100px); background: url(img/halftone.webp) 0 0 / 100% auto repeat-y; opacity: .6; }
 .cover::after { left: auto; right: 0; transform: scaleX(-1); }
