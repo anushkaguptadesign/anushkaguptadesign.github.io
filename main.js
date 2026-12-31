@@ -132,7 +132,17 @@
     for (let i = 0; i < 6; i++) next();
   }, 150));
 
-  /* ---------- pieces on a [data-table] can be picked up and moved ---------- */  if (mouse) {
+  /* pointing at a box, or pausing on it on a phone, already fetches the cover of its page */
+  const cover = (box) => {
+    const sizes = box.dataset.cover;
+    if (!sizes || navigator.connection?.saveData) return;
+    delete box.dataset.cover;
+    box.querySelectorAll('.fig').forEach((f) => { const img = new Image(); img.sizes = sizes; img.srcset = f.srcset; });
+  };
+  $$('.box').forEach((box) => box.addEventListener('focus', () => cover(box)));
+
+  /* ---------- pieces on a [data-table] can be picked up and moved ---------- */
+  if (mouse) {
     let top = 10;
     $$('[data-table]').forEach((table) => {
       table.addEventListener('dragstart', (e) => e.preventDefault());
@@ -177,6 +187,7 @@
     }));
     /* matchboxes tilt towards the pointer */
     $$('.box').forEach((box) => {
+      box.addEventListener('pointerenter', () => cover(box));
       box.addEventListener('pointermove', (e) => {
         const r = box.getBoundingClientRect();
         box.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
@@ -186,7 +197,10 @@
     });
   } else if ('IntersectionObserver' in window) {
     /* no hover on touch screens: a box opens and lights as it reaches the middle of the screen */
-    const middle = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('lit', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    const middle = new IntersectionObserver((list) => list.forEach(({ target: box, isIntersecting: here }) => {
+      box.classList.toggle('lit', here);
+      if (here) setTimeout(() => box.classList.contains('lit') && cover(box), 1000);
+    }), { rootMargin: '-40% 0px -40% 0px' });
     $$('.box').forEach((b) => middle.observe(b));
   }
 
