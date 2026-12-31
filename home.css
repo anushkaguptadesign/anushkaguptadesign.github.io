@@ -33,7 +33,7 @@
 
 /* ---------- cut, stitch, wear: seven cut pieces become the dress ---------- */
 .make { --p: 1; position: relative; background: var(--leaf); color: var(--marigold); }
-.make__stage { position: relative; height: calc(100svh - var(--bar-h)); min-height: 520px; overflow: hidden; background: var(--leaf) url(img/mat.svg) 50% / cover; }
+.make__stage { position: relative; height: calc(100svh - var(--bar-h)); min-height: 440px; overflow: hidden; background: var(--leaf) url(img/mat.svg) 50% / cover; }
 @media (prefers-reduced-motion: no-preference) {
   .js .make { height: 330svh; }
   .js .make__stage { position: sticky; top: var(--bar-h); }
@@ -99,7 +99,7 @@
 }
 
 /* ---------- seven looks walk past ---------- */
-.walk { position: relative; overflow: hidden; height: clamp(470px, 56vw, 900px); background: var(--orchid); }
+.walk { position: relative; overflow: hidden; height: clamp(470px, min(56vw, calc((100svh - var(--bar-h)) * 1.28)), 900px); background: var(--orchid); }   /* never so tall that a look loses its head on a low window */
 .walk__say { position: absolute; left: 0; top: 6%; width: max-content; max-width: none; font: 400 clamp(3.7rem, 12.5vw, 15rem)/.9 var(--display); color: var(--caspia); white-space: nowrap; transform: translateX(calc(42vw - var(--p, .3) * 150vw)); }
 .walk__row { position: absolute; left: 0; bottom: 3%; display: flex; align-items: flex-end; gap: clamp(20px, 3.4vw, 60px); width: max-content; height: 76%; transform: translateX(calc(-46vw + var(--p, .4) * 78vw)); }
 .walk__row img { height: 100%; width: auto; max-width: none; filter: var(--drop); transform-origin: 50% 100%; rotate: calc(sin(var(--p, 0) * 46rad + var(--k) * 1.6rad) * 3.6deg); translate: 0 calc((1 + sin(var(--p, 0) * 92rad + var(--k) * 3.2rad)) * -.7vw); transition: scale .4s var(--spring); }

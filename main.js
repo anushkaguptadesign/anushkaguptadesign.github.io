@@ -93,6 +93,16 @@
     scrollTo({ top: run.offsetTop - 58 + clamp(x / Math.max(1, track.scrollWidth - innerWidth)) * (run.offsetHeight - innerHeight), behavior: 'auto' });
   }));
 
+  /* pictures that wait at the side of a sideways scene are fetched as soon as the scene comes near, so nothing slides in empty */
+  if ('IntersectionObserver' in window) {
+    const soon = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      soon.unobserve(e.target);
+      if (!e.target.matches('.run:not(.live)')) $$('img[loading="lazy"]', e.target).forEach((img) => { img.loading = 'eager'; });
+    }), { rootMargin: '150% 0px' });
+    $$('.run, .walk, .rail').forEach((el) => soon.observe(el));
+  }
+
   /* ---------- pieces on a [data-table] can be picked up and moved ---------- */
   if (mouse) {
     let top = 10;
