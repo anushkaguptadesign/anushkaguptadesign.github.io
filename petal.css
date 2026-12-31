@@ -1,0 +1,207 @@
+@charset "utf-8";
+/* Petal Mist only. The fields run through the collection's own colour board:
+   orchid (label), caspia (the line), peacock (sketches), lilac (looks), rose (the dress), golden (the shoot), orchid. */
+
+/* --p changes on every scroll frame: it is not handed down where nothing below needs it */
+.pm .hero > :not(.window), .pm .hero .window > *, .line .matches li > *, .deal > *, .skirt > *, .next__lot .sleeve, .next__lot .tray > * { --p: 0; }
+@property --pt { syntax: "*"; inherits: false; }
+@property --pe { syntax: "*"; inherits: false; }
+
+.pm .on-rose { --field: var(--rose); --on: #fff2ea; --head: #ffe3c2; }
+
+/* the section above ends in a pinked hem */
+.hem {
+  position: absolute; z-index: 6; left: 0; right: 0; top: -1px; height: 13px; background: var(--c); pointer-events: none;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
+}
+
+/* ---------- a paper orchid: each petal is its own piece of paper and opens with --p ---------- */
+.orchid { overflow: visible; }
+.o { --pt: clamp(0, (var(--p, 1) - var(--a)) / .18, 1); --pe: calc(1 - (1 - var(--pt)) * (1 - var(--pt))); transform: rotate(calc(var(--turn) + (1 - var(--pe)) * var(--fold))) scale(calc(.24 + .76 * var(--pe))); }
+.o--l { transform: scaleX(-1) rotate(calc((1 - var(--pe)) * var(--fold) * -1)) scale(calc(.24 + .76 * var(--pe))); }
+.o1 { fill: var(--c1); } .o2 { fill: var(--c2); } .o3 { fill: var(--c3); } .o4 { fill: var(--c4); }
+.o .pp { stroke: var(--cream); stroke-width: 6; stroke-linejoin: bevel; paint-order: stroke; }
+.o .sh { fill: #140a14; stroke: #140a14; stroke-width: 6; stroke-linejoin: bevel; opacity: .3; transform: translate(2px, 5px); }
+.o .v { fill: none; stroke: var(--vein, var(--caspia)); stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .6; }
+.o3 .v { stroke: var(--c4); stroke-width: 2; opacity: 1; }
+/* the small ones are open already and only turn as they drift */
+.twirl use, .hero__o use { --p: 1; }
+.twirl { rotate: calc(var(--r) + (var(--p, .5) - .5) * 240deg); overflow: visible; }
+.twirl, .skirt { transition: none; }   /* they follow the scroll directly */
+
+/* ---------- 36, 7, 1: each number is cut as a pattern piece ---------- */
+.num { position: relative; margin: 0; filter: var(--drop); container-type: inline-size; color: var(--nt); letter-spacing: 0; }
+.num svg { width: 100%; height: auto; overflow: visible; fill: var(--nc); }
+.num__edge { fill: var(--cream); stroke: var(--cream); stroke-width: 15; stroke-linejoin: bevel; }
+.num__seam { fill: none; stroke: var(--nt); stroke-width: 2; stroke-dasharray: 9 7; opacity: .8; }
+.num__t { position: absolute; left: 0; right: 0; top: var(--ny, 11%); text-align: center; font: 400 17.5cqw/1 var(--display); font-variant-numeric: lining-nums; }
+.num__t b { display: block; font-weight: 400; font-size: 64cqw; line-height: .86; }
+.num--pocket { --nc: var(--caspia); --nt: #f6c56a; }
+.num--gore { --nc: var(--peacock); --nt: #fff; --ny: 26%; }
+.num--gore .num__t { font-size: 23cqw; } .num--gore .num__t b { font-size: 74cqw; }
+.num--back { --nc: var(--golden); --nt: var(--caspia); --ny: 31%; }
+.num--back .num__t { font-size: 22cqw; left: 1%; } .num--back .num__t b { font-size: 68cqw; }
+
+/* ---------- 1. the label, with two orchids laid on it ---------- */
+.pm .hero { --fs: min(16.4svh, 10.4vw, 176px); }
+.hero__o { position: absolute; z-index: 4; left: calc(var(--side) - 3.4vw); bottom: -2vw; width: clamp(150px, 20vw, 330px); rotate: -16deg; }
+.hero__o--r { left: auto; right: calc(var(--side) - 2.2vw); bottom: 3.5vw; width: clamp(120px, 15.5vw, 260px); rotate: 24deg; }
+
+/* ---------- 2. one line, one orchid, six matches ---------- */
+.line { padding: 0; overflow-x: clip; }
+.line .say { position: absolute; z-index: 3; left: calc(4.4 * var(--u)); top: calc(8 * var(--u)); width: calc(66 * var(--u)); max-width: none; font-size: calc(9 * var(--u)); line-height: .98; color: var(--cream); }
+.line .say b { font-weight: 400; white-space: nowrap; }
+.line .say i { display: inline-block; font-style: normal; }
+.fall i, .mist i { --q: clamp(0, (var(--p, 1) - .32) / .22, 1); }
+.fall i { rotate: calc(var(--k) * var(--k) * var(--q) * .3deg); translate: 0 calc(var(--k) * var(--k) * var(--q) * .0022em); }
+.mist i { color: transparent; -webkit-text-stroke: clamp(1.2px, .17vw, 3px) var(--cream); transition: color .9s calc(var(--k) * 80ms) ease-in-out; translate: 0 calc(sin(var(--k) * 1.9rad + var(--p, 1) * 16rad) * var(--q) * .07em); rotate: calc((sin(var(--k) * 2.3rad + var(--p, 1) * 9rad) * var(--q) + .02) * 4deg); }
+.line.solid .mist i { color: var(--cream); }
+
+.line .matches { position: relative; z-index: 4; padding: 0 3.5vw; height: 35vw; align-items: end; background: none; border: 0; outline: 0; overflow: visible; clip-path: inset(-20vw 0 0 0); }
+.line .matches li { --pt: clamp(0, (var(--p, 1) - .36 - var(--k) * .022) / .16, 1); --pe: calc((1 - var(--pt)) * (1 - var(--pt))); position: relative; isolation: isolate; align-self: end; height: calc(31vw * var(--h) + 4vw); margin-bottom: -5vw; rotate: var(--r); translate: 0 calc(var(--pe) * 110%); transform-origin: 50% 100%; }
+.line .matches .head { position: relative; flex: none; width: 7.4vw; }
+.line .matches .stick { position: relative; flex: 1; width: 4.7vw; margin-top: -1.2vw; padding-top: 2.6vw; font-size: clamp(1rem, 2.1vw, 2.2rem); }
+.line .matches .head::before, .line .matches .stick::before { content: ""; position: absolute; z-index: -1; inset: -.5vw; background: var(--cream); border-radius: inherit; box-shadow: 0 5px 9px rgb(20 10 20 / .4); }
+.flare { position: absolute; z-index: 2; left: 50%; top: -6.6vw; width: 7vw; translate: -50% 0; opacity: 0; scale: .2; transform-origin: 50% 100%; transition: opacity .15s, scale .3s var(--spring); overflow: visible; }
+
+/* ---------- 3. thirty-six sketches come out of a pocket ---------- */
+.deal { padding: 0; }
+.deal__stage { padding: clamp(40px, 6vw, 90px) var(--gut); }
+.deal .num { width: clamp(190px, 24vw, 340px); margin: 0 auto 40px; }
+.deal ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(8px, 1.3vw, 20px); }
+.card { position: relative; left: 0; top: 0; display: block; width: auto; transform: none; filter: drop-shadow(0 3px 3px rgb(20 10 20 / .34)); }
+.card img { clip-path: polygon(.8% 0, 48% .7%, 100% .2%, 99.2% 52%, 99.8% 99.4%, 41% 98.9%, 0 100%, .7% 40%); }
+.deal li:nth-child(3n) .card img { clip-path: polygon(0 .9%, 62% 0, 99.3% .8%, 100% 61%, 98.8% 100%, 37% 99.2%, .8% 99.8%, 0 46%); }
+.deal li:nth-child(4n) .card img { clip-path: polygon(.3% 0, 33% .9%, 99.8% 0, 99% 38%, 100% 99%, 66% 100%, .2% 99.1%, 1% 63%); }
+.deal li:nth-child(odd) .card { --r: -1.6deg; } .deal li:nth-child(3n) .card { --r: 2deg; } .deal li:nth-child(5n) .card { --r: -.6deg; }
+@media (max-width: 1020px) { .deal ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .deal ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.deal.live { height: 400svh; }
+.deal.live .deal__stage { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); padding: 0; overflow: hidden; }
+.deal.live .num { position: absolute; z-index: 40; left: 50%; top: 50%; width: var(--pw); margin: 0; translate: -50% -50%; rotate: -2deg; pointer-events: none; }
+.deal.live ul { display: block; }
+.deal.live .card {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: var(--cw); margin: calc(var(--cw) * -.568) 0 0 calc(var(--cw) * -.5); z-index: var(--k);
+  transition: translate .75s var(--glide), rotate .75s var(--spring), scale .75s var(--spring), filter .3s; will-change: translate, rotate, scale;
+}
+.deal.live .card:not(.dealt) { translate: var(--dx) var(--dy); rotate: var(--dr); scale: .3; }
+
+/* ---------- 4. seven paper dolls stand up; one steps forward ---------- */
+.looks { --dh: min(37vw, 64svh); display: flex; align-items: flex-end; justify-content: center; padding: calc(var(--dh) * .36) 1vw 0; overflow: hidden; }
+.looks::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--dh) * .3); background: var(--orchid); }
+.looks .num { flex: none; align-self: flex-start; width: calc(var(--dh) * .45); margin: calc(var(--dh) * -.05) 0 0; rotate: -5deg; z-index: 3; }
+.dolls { position: relative; z-index: 2; display: flex; align-items: flex-end; padding-bottom: calc(var(--dh) * .1); }
+.dolls li { position: relative; flex: none; perspective: 1500px; margin-inline: calc(var(--dh) * -.019); transform-origin: 50% 100%; }
+.dolls li:has(.on) { z-index: 3; }
+.doll { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: scale .5s var(--spring), translate .5s var(--spring), rotate .5s var(--spring), opacity .35s; }
+.doll img { width: auto; max-width: none; height: var(--dh); filter: var(--drop); }
+.doll .woven { position: absolute; left: 50%; bottom: -.9em; translate: -50% 0; width: max-content; transition: opacity .25s, scale .4s var(--spring); }
+/* the others stand in the mist: a lilac veil in the shape of the doll */
+.doll::after { content: ""; position: absolute; inset: 0; background: var(--lilac); opacity: 0; transition: opacity .4s; pointer-events: none; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
+.looks.live .doll:not(.on)::after { opacity: .5; }
+.looks.live .doll:not(.on) { translate: calc(var(--away, 0) * var(--dh) * .04) 0; }
+.looks.live .doll:not(.on) .woven { opacity: 0; scale: .4; }
+.looks.live .doll.on { scale: 1.22; }
+.doll:focus-visible { outline-color: var(--caspia); outline-offset: 2px; }
+
+/* ---------- 5. one dress, flat on the mat ---------- */
+.dress { padding: 0; overflow-x: clip; }
+.mat { height: calc(54 * var(--u)); background: var(--leaf) url(img/mat.svg) 50% / cover; box-shadow: 0 0 0 calc(.35 * var(--u)) #0a2629, 0 calc(.7 * var(--u)) calc(1.4 * var(--u)) rgb(20 10 20 / .4); }
+.tapeline { height: 58px; overflow: hidden; background: var(--marigold); box-shadow: 0 4px 5px rgb(20 10 20 / .35); }
+.tapeline::before { content: ""; position: absolute; inset: 0 -900px 0 0; background: url(img/tape.svg) 0 100% / auto 58px repeat-x; transform: translateX(calc(var(--p, .5) * -900px)); }
+.flat { transform-origin: 46% 0; }
+.shears { overflow: visible; filter: var(--drop); }
+.shears .half { transition: none; }
+.shears .half--a { transform: rotate(calc((1 + sin(var(--p, 0) * 26rad)) * -10deg)); }
+.shears .half--b { transform: rotate(calc((1 + sin(var(--p, 0) * 26rad)) * 10deg)); }
+.dress .care { position: absolute; left: auto; right: calc(2.8 * var(--u)); width: max(calc(20 * var(--u)), 236px); transform-origin: 50% 0; }
+.dress .care h3 { white-space: nowrap; font-size: clamp(1.4rem, 1.1rem + .8vw, 1.9rem); }
+.care dl { margin-top: 16px; padding-top: 14px; border-top: 2px dashed #b9a98d; }
+.care dl div { display: flex; justify-content: space-between; gap: 14px; }
+.care dd { font-weight: 650; }
+.dress .care .wash { margin: 14px 0 6px; }
+.dress .care .wash svg { width: 54px; height: 54px; }
+
+/* ---------- 6. the shoot ---------- */
+.shoot { padding: clamp(50px, 7vw, 110px) 0; overflow-x: clip; }
+.photo { filter: var(--drop); }
+.photo__paper { display: block; padding: calc(.55 * var(--u)); background: var(--cream); clip-path: polygon(.8% 0, 38% .5%, 74% 0, 99.4% .6%, 100% 41%, 99.1% 73%, 99.8% 99.6%, 57% 99.2%, 21% 100%, 0 99.3%, .7% 58%, 0 22%); }
+.photo img { width: 100%; }
+/* tucked under the wide photo, which hides the cropped face: same drift as that photo, and it swings from the neck without coming out */
+.tuck { transform-origin: 43% 10.5%; }
+.photo--wide:focus-visible::after { content: ""; position: absolute; inset: calc(9 * var(--u)); outline: 5px solid var(--cream); }   /* wider than the screen: the ring goes inside */
+.skirt { rotate: calc((var(--p, .5) - .1) * 260deg); filter: var(--drop); }
+.skirt svg { width: 100%; height: auto; overflow: visible; }
+.skirt__edge { fill: var(--cream); }
+.skirt__cloth { fill: var(--orchid); }
+.skirt__waist { fill: var(--golden); stroke: var(--cream); stroke-width: 6; }
+.skirt__marks { fill: none; stroke: var(--caspia); stroke-width: 2; stroke-dasharray: 10 8; opacity: .7; }
+.shoot .woven { z-index: 12; width: max-content; font-size: calc(2.2 * var(--u)); }
+
+/* ---------- 7. next box ---------- */
+.upnext { padding: clamp(40px, 5vw, 80px) 0; overflow: hidden; }
+.upnext h2 { position: absolute; z-index: 2; left: calc(17 * var(--u)); top: 0; font-size: calc(9 * var(--u)); }
+.next__lot { --ar: 1.62; z-index: 4; }
+.upnext .aura { --fh: 112%; --fx: 2%; }
+.upnext .aura .label { --fs: min(11.4cqh, 9cqw); }
+.upnext .tray { transform: translateX(calc(clamp(0, (var(--p, 1) - .3) * 4, 1) * 6 * var(--u))); transition: none; }
+
+/* things that move with the scroll get their own layer while they are near the screen, so they slide instead of being painted again */
+.hero.on .window, .tapeline.on::before, .next__lot.on .tray { will-change: transform; }
+.on .twirl, .skirt.on { will-change: transform, rotate; }
+.on .matches li { will-change: translate; }
+.on .fall i, .on .mist i { will-change: translate, rotate; }
+
+@media (hover: hover) {
+  .deal .card:hover { z-index: 45 !important; rotate: 0deg; scale: 1.55; translate: var(--hx, 0) var(--hy, 0); filter: var(--lift); transition-duration: .35s; }
+  .line .matches li:hover { transform: translateY(-3vw); }
+  .line .matches li:hover .flare { opacity: 1; scale: 1; }
+}
+.line .matches li.lit .flare { opacity: 1; scale: 1; }
+.shoot a.tuck:hover { z-index: 4 !important; translate: none; rotate: calc(var(--r) + 3deg); scale: 1.02; }
+.deal .card:focus-visible { z-index: 46 !important; rotate: 0deg; scale: 1.55; translate: var(--hx, 0) var(--hy, 0); outline: 5px solid var(--golden); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__o { animation: unfold 1.1s 1.3s var(--spring) backwards; }
+  .hero__o--r { animation-delay: 1.5s; }
+  @keyframes unfold { from { opacity: 0; scale: .1; rotate: -150deg; } 30% { opacity: 1; } }
+  .js .looks li.in { animation: none; }
+  .js .looks li.in .doll { animation: standup .9s calc(.1s + var(--i, 0) * 90ms) var(--glide) backwards; }
+  @keyframes standup { from { transform: rotateX(-92deg); } 62% { transform: rotateX(10deg); } }
+  .looks.live .doll.on img { animation: sway 3.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+  .js .flat.in, .js .dress .care.in { animation: hangup 1.9s ease-out backwards; animation-delay: calc(var(--i, 0) * 130ms); }
+  @keyframes hangup { from { opacity: 0; translate: 0 -40px; rotate: 24deg; } 18% { opacity: 1; translate: none; } 34% { rotate: -12deg; } 56% { rotate: 9deg; } 78% { rotate: -1deg; } }
+  .line .matches li:is(:hover, .lit) .flare { animation: flick .22s infinite alternate ease-in-out; }
+}
+
+@media (min-width: 761px) and (max-width: 940px) { .dress .flat { margin-left: calc(-5 * var(--u)); } .dress .care { margin-top: calc(-7 * var(--u)); } }
+/* upright screens: the letters move up beside the point of the arch, clear of the model */
+@media (max-aspect-ratio: 1/1) {
+  .pm .hero { --fs: min(11svh, 15.4vw); --fh: 68%; }
+  .pm .hero .stack { align-self: start; margin-top: 3svh; }
+}
+@media (max-width: 760px) {
+  .pm .hero { --fs: min(9.4svh, 17vw); --fh: 66%; }
+  .hero__o { width: 34vw; left: -2vw; bottom: -1vw; } .hero__o--r { width: 28vw; right: -1vw; left: auto; bottom: 3vw; }
+  .line .say { left: calc(6 * var(--u)); top: calc(12 * var(--u)); width: calc(90 * var(--u)); font-size: calc(16.2 * var(--u)); line-height: .96; }
+  .line .matches { height: 74vw; padding: 0 2vw; }
+  .line .matches li { height: calc(62vw * var(--h) + 4vw); }
+  .line .matches .head { width: 12.4vw; }
+  .line .matches .stick { width: 8.6vw; margin-top: -2vw; padding-top: 4.4vw; font-size: 4.6vw; }
+  .line .matches .head::before, .line .matches .stick::before { inset: -.9vw; }
+  .shoot .woven { font-size: calc(4.8 * var(--u)); }
+  .upnext h2 { left: calc(6 * var(--u)); font-size: calc(17 * var(--u)); }
+  .mat { height: calc(124 * var(--u)); }
+  .dress .care { left: calc(var(--mx) * var(--u)); right: auto; width: calc(var(--mw) * var(--u)); }
+  /* the dolls stand on a strip that slides sideways; the one in the middle steps forward */
+  .looks { --dh: min(116vw, 58svh); display: block; padding: 9vw 0 0; }
+  .looks .num { position: relative; width: 38vw; margin: 0 0 -16vw 5vw; }
+  .dolls { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 3vw; padding: calc(var(--dh) * .2) 34vw calc(var(--dh) * .12); }
+  .dolls::-webkit-scrollbar { display: none; }
+  .dolls li { scroll-snap-align: center; margin-inline: 0; }
+  .looks.live .doll.on { scale: 1.12; }
+  .looks.live .doll:not(.on) { scale: .92; }
+}
