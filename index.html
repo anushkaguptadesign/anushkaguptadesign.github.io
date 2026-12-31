@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
 <script>
 document.documentElement.classList.add('js');
-/* a soft preview leaves as soon as the real picture can be drawn */
+/* a soft preview leaves as soon as the real picture can be drawn; measured inside a frame, once the styles are there */
+let soft = [];
 document.addEventListener('load', (e) => {
-  const i = e.target, off = () => i.classList.remove('lq');
-  if (!i.classList?.contains('lq')) return;
-  Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight ? i.decode().then(off, off) : off();
+  if (!e.target.classList?.contains('lq') || soft.push(e.target) > 1) return;
+  requestAnimationFrame(() => {
+    const near = soft.map((i) => Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight);
+    soft.forEach((i, n) => { const off = () => i.classList.remove('lq'); near[n] ? i.decode().then(off, off) : off(); });
+    soft = [];
+  });
 }, true);
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
@@ -149,14 +154,14 @@ document.addEventListener('load', (e) => {
     </article>
 
     <article class="lot lot--tall" style="--ar:.8;--r:3deg;--dy:1vh">
-      <a class="box raat" href="https://www.behance.net/gallery/257962019/Portfolio" target="_blank" rel="noopener" aria-label="See Raat Rani on Behance, opens in a new tab">
+      <a class="box box--open raat" href="raat-rani.html" aria-label="Open Raat Rani">
         <span class="tray" aria-hidden="true"><i style="--c:#4a1d7a"></i><i style="--c:#b8975a"></i><i style="--c:#7c2430"></i></span>
-        <span class="sleeve"><span class="label">
+        <span class="sleeve"><span class="label" style="view-transition-name:raat">
           <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n2"/><g transform="translate(84 -2)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>रा</i><i>त</i></span>
-          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRvgBAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMkAAAARX6CgbRs2Nwh/bbeICAOuHvQnAFWSbdXOuvAwzKCei2Zy0RwdFc0+LpYdMzPjmc979+5T7w8i+j8BMo7uDshc7yA0rQBZ0xmQN314fQJZr9j0DUSmP0DWGeDQdAM8hoaSAw6bDGeUB4aPhLACb17vCbHhG3h0WYMDxn5zadMA+a9i2gXwGOyMlf2tx90OmNf0uqQ1Ug8lF0h/aUT6jnSL6b0rwprVJ1WmvHYecx4KZMpJqshqwWek3eNwbtZ2GJeytk5ND9oiJQMAVlA4IAgBAABQBwCdASofACQAPt1cpEyopSMiMAgBEBuJZADB/5a6HYAHaiOHlq1y9LBONoOk+oea4nmZumcWi4nuwyFs2fgISc4AAP7+zLLfgh1+EsxLEtvcM0zWccJjCPForN8xoa7a6lY2xBLVB9nvUrD8UdBx0/IwzhOogQK8HOVoIW60kiYmbZJziluudSFrhh49nhoJ/m0xEPH9yWBP2JbVj1vcDh2jKmUpDaqh99SnkgyhFy0kWUbwcZsKDwotg7Q3BJ0Td4cJLheHaBolTsMnUtlCfCD8Oymk8NmVc0OdNkrMuy7LEae6xkoLpvkD9uEF9VA/7JOYidz3/E6LMKM/40z9xQyl20XAAAA=)" class="lq fig fig--print" src="img/raat-print.webp" srcset="img/raat-print-s.webp 560w, img/raat-print.webp 981w" sizes="(max-width:760px) 49vw, (max-aspect-ratio:1/1) 38vw, min(43vh, 30vw)" width="981" height="1150" loading="lazy" alt="Model seen from behind in a laced corset"></span>
+          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRvgBAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMkAAAARX6CgbRs2Nwh/bbeICAOuHvQnAFWSbdXOuvAwzKCei2Zy0RwdFc0+LpYdMzPjmc979+5T7w8i+j8BMo7uDshc7yA0rQBZ0xmQN314fQJZr9j0DUSmP0DWGeDQdAM8hoaSAw6bDGeUB4aPhLACb17vCbHhG3h0WYMDxn5zadMA+a9i2gXwGOyMlf2tx90OmNf0uqQ1Ug8lF0h/aUT6jnSL6b0rwprVJ1WmvHYecx4KZMpJqshqwWek3eNwbtZ2GJeytk5ND9oiJQMAVlA4IAgBAABQBwCdASofACQAPt1cpEyopSMiMAgBEBuJZADB/5a6HYAHaiOHlq1y9LBONoOk+oea4nmZumcWi4nuwyFs2fgISc4AAP7+zLLfgh1+EsxLEtvcM0zWccJjCPForN8xoa7a6lY2xBLVB9nvUrD8UdBx0/IwzhOogQK8HOVoIW60kiYmbZJziluudSFrhh49nhoJ/m0xEPH9yWBP2JbVj1vcDh2jKmUpDaqh99SnkgyhFy0kWUbwcZsKDwotg7Q3BJ0Td4cJLheHaBolTsMnUtlCfCD8Oymk8NmVc0OdNkrMuy7LEae6xkoLpvkD9uEF9VA/7JOYidz3/E6LMKM/40z9xQyl20XAAAA=)" class="lq fig fig--print" src="img/raat-print.webp" srcset="img/raat-print-s.webp 560w, img/raat-print.webp 981w" sizes="(max-width:760px) 49vw, (max-aspect-ratio:1/1) 38vw, min(43vh, 30vw)" width="981" height="1150" loading="lazy" alt=""><img style="--lq:url(data:image/webp;base64,UklGRioCAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMkAAAARX6CgbRs2Nwh/bbeICAOuHvQnAFWSbdXOuvAwzKCei2Zy0RwdFc0+LpYdMzPjmc979+5T7w8i+j8BMo7uDshc7yA0rQBZ0xmQN314fQJZr9j0DUSmP0DWGeDQdAM8hoaSAw6bDGeUB4aPhLACb17vCbHhG3h0WYMDxn5zadMA+a9i2gXwGOyMlf2tx90OmNf0uqQ1Ug8lF0h/aUT6jnSL6b0rwprVJ1WmvHYecx4KZMpJqshqwWek3eNwbtZ2GJeytk5ND9oiJQMAVlA4IDoBAADQBwCdASofACQAPt1goUyopiKiMBqqqRAbiWwAwCVBUB4VjKGYIiTI10eM5Bbik3zCuG8QXlC3r85QNbGpJqGNv1dyH9WlAAD+/syy32TkzS2n2sPIkyU7aOZ4iQMG0R6Jbhapy3gtmWrL9OnNawoNmx9DWok9lW9sYi0yoUV3rLcceDPjvWoEbHUz98sZywb6uaxVZkkvNsVu6CN8xnH+e72g8gn5C9cYQ9seB5SmfI/JKS0RDDRsEguCguKtWKE7Rw9zLW1jvA0Ne+jXxI2qQ/aUpbzIM90OouN+LrF1CVQIjz64mzBaN6Gf+ZM1DfAO2/xti1KBfxrs7HSo1nBKB2zvcTPuSxu/AhGMi2y44GU96U2jM3I/75Qb/xPLsH5X810/fzbA3ONTv9/UriUIIShrJk/wY1oAAA==)" class="lq fig fig--colour" src="img/raat-colour.webp" srcset="img/raat-colour-s.webp 560w, img/raat-colour.webp 981w" sizes="(max-width:760px) 49vw, (max-aspect-ratio:1/1) 38vw, min(43vh, 30vw)" width="981" height="1150" loading="lazy" alt="Model seen from behind in a purple corset laced with gold cord and a gold brocade skirt"></span>
           <span class="stack" aria-hidden="true"><i>रा</i><i>नी</i></span>
         </span></span>
-        <span class="woven">Raat Rani <small>on Behance</small></span>
+        <span class="woven">Raat Rani</span>
       </a>
     </article>
 
@@ -173,14 +178,14 @@ document.addEventListener('load', (e) => {
     </article>
 
     <article class="lot lot--tall" style="--ar:.8;--r:-3deg;--dy:1vh">
-      <a class="box carnival" href="https://www.behance.net/gallery/257962019/Portfolio" target="_blank" rel="noopener" aria-label="See Carnival Heart on Behance, opens in a new tab">
+      <a class="box box--open carnival" href="carnival-heart.html" aria-label="Open Carnival Heart">
         <span class="tray" aria-hidden="true"><i style="--c:#ec008c"></i><i style="--c:#ffe01b"></i><i style="--c:#008ccf"></i><i style="--c:#dd4124"></i></span>
-        <span class="sleeve"><span class="label">
+        <span class="sleeve"><span class="label" style="view-transition-name:carnival">
           <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n4"/><g transform="translate(84 0)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>C</i><i>A</i><i>R</i><i>N</i><i>I</i><i>V</i><i>A</i><i>L</i></span>
-          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSJkAAAARX6CgbRs2VArdvxERKM033bkknAgApCiDQ7uE2xPoTnNpVLo3t+yQ7we42zxvdhZ5QUT/JwAAlGZRA8IVYlr0ROwK/Ii40REFEdFISkRPRkRHCkRP4p8YSUNiSQwSZjIiJrIiVgAIPMgmAfBEsSGGrKXBuZZc8Mil/+Ut8ZR4pM/Mu3xlsHvnJg9OfTKvzYtZb97MWEKVUQEAVlA4IAQBAADQBQCdASoUACQAPt1mpE4opiMiKrgN+RAbiWQAuzNkA2vRnOa8f1frhahfdoA2B6KhB4cqLKgAAP7r5e5S8HQNKzmpqDySDH/8Nr3b+rhqxDd2F7SiUuQwmjB+YZ03wY0R9+3/NxtXMsq54S98D3//+Dvtxq5VseubPLT+J39/85N9+b5R6x4vv1D/jAt/wBc+cVW/YKxyt1TYJJm5VUdrsECQnnHi/JbgJJeIlFPvJeAhiYqDK0JuRZu7BxHzBJHXoK1/36lGXAh8zcOI+KvArJ5uKBZF6Z3GlA7bWzdfvnWfxosVp3/iVsvVI9cv85LgFpKVLNGS2b/+LWyK0XBdxcI8AA==)" class="lq fig fig--print" src="img/carnival-print.webp" srcset="img/carnival-print-s.webp 400w, img/carnival-print.webp 648w" sizes="(max-width:760px) 38vw, (max-aspect-ratio:1/1) 29vw, min(34vh, 23vw)" width="648" height="1150" loading="lazy" alt="Halter top with a self-woven, pompom-trimmed waist"></span>
+          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSJkAAAARX6CgbRs2VArdvxERKM033bkknAgApCiDQ7uE2xPoTnNpVLo3t+yQ7we42zxvdhZ5QUT/JwAAlGZRA8IVYlr0ROwK/Ii40REFEdFISkRPRkRHCkRP4p8YSUNiSQwSZjIiJrIiVgAIPMgmAfBEsSGGrKXBuZZc8Mil/+Ut8ZR4pM/Mu3xlsHvnJg9OfTKvzYtZb97MWEKVUQEAVlA4IAQBAADQBQCdASoUACQAPt1mpE4opiMiKrgN+RAbiWQAuzNkA2vRnOa8f1frhahfdoA2B6KhB4cqLKgAAP7r5e5S8HQNKzmpqDySDH/8Nr3b+rhqxDd2F7SiUuQwmjB+YZ03wY0R9+3/NxtXMsq54S98D3//+Dvtxq5VseubPLT+J39/85N9+b5R6x4vv1D/jAt/wBc+cVW/YKxyt1TYJJm5VUdrsECQnnHi/JbgJJeIlFPvJeAhiYqDK0JuRZu7BxHzBJHXoK1/36lGXAh8zcOI+KvArJ5uKBZF6Z3GlA7bWzdfvnWfxosVp3/iVsvVI9cv85LgFpKVLNGS2b/+LWyK0XBdxcI8AA==)" class="lq fig fig--print" src="img/carnival-print.webp" srcset="img/carnival-print-s.webp 400w, img/carnival-print.webp 648w" sizes="(max-width:760px) 38vw, (max-aspect-ratio:1/1) 29vw, min(34vh, 23vw)" width="648" height="1150" loading="lazy" alt=""><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSKUAAAARX6CgjSQ1dQqY7yEiAuw33q7pVUC1rWlZNjg0T96d7Mm1e3LNTncy/FLdfS5vvnkXlxDR/wkAAH0zIQPJI2JI6hexJ+H6R3yQE/0/IqpICRFRQcYCcaIkAYEgUZGGwErgQDRkTNRkRSwA4PomDymAH5RWxZHVjTnrgXPfctnXi9xe4E/gJ/vKfGffmL/yB4PTL279w/yffpm7hz/mXmDy8M+sRU4AVlA4IPgAAABwBgCdASoUACQAPt1epk2opSOiKqwBEBuJZgCxH0X+Q0lQ2XOXq8NfTbrFj3KLFfbN9zAKTVI6Vey07IAA/sv7byj7c3D6+K1XYJZMcGhwUcJ7YQijFL2g0MMrrYJy3scvrNMa3JM/ct7lxJgRniq7ZKtZpUD2i0vaCf//1HngOMoXfgEQNhl+ObZCbs4g24gl3b48DSeog4NdsS7b8XWV2EviWCn5tF4ArFOFFzX4SadYqqFD8zBTWcy1HcMOXpA+IARxZS18G2dn1pHHDlwB2tohZ6IQCCPOeb2WFRKoBguDFDIS9aRhVQITktMDcxMwR/xJXIAAAA==)" class="lq fig fig--colour" src="img/carnival-colour.webp" srcset="img/carnival-colour-s.webp 400w, img/carnival-colour.webp 648w" sizes="(max-width:760px) 38vw, (max-aspect-ratio:1/1) 29vw, min(34vh, 23vw)" width="648" height="1150" loading="lazy" alt="Smiling model in a white halter top with a self-woven checked waist, beads and pink pom-poms"></span>
           <span class="stack" aria-hidden="true"><i>H</i><i>E</i><i>A</i><i>R</i><i>T</i></span>
         </span></span>
-        <span class="woven">Carnival Heart <small>on Behance</small></span>
+        <span class="woven">Carnival Heart</span>
       </a>
       <small class="lot__note">AI generated photoshoot</small>
     </article>

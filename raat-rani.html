@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
+<script>
+document.documentElement.classList.add('js');
+/* a soft preview leaves as soon as the real picture can be drawn; measured inside a frame, once the styles are there */
+let soft = [];
+document.addEventListener('load', (e) => {
+  if (!e.target.classList?.contains('lq') || soft.push(e.target) > 1) return;
+  requestAnimationFrame(() => {
+    const near = soft.map((i) => Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight);
+    soft.forEach((i, n) => { const off = () => i.classList.remove('lq'); near[n] ? i.decode().then(off, off) : off(); });
+    soft = [];
+  });
+}, true);
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/rozhaone/v17/AlZy_zVFtYP12Zncg2kRc335bB0.woff2">
+<link rel="stylesheet" href="raat.css">
+<title>Raat Rani, Anushka Gupta</title>
+<meta name="description" content="Raat Rani by Anushka Gupta: a corset cut from a Banarasi saree and laced up the back, over a fish-cut skirt in antique gold brocade.">
+<meta property="og:title" content="Raat Rani, Anushka Gupta">
+<meta property="og:description" content="A corset cut from a Banarasi saree, laced up the back, over a fish-cut skirt in antique gold brocade.">
+<link rel="canonical" href="https://anushkaguptadesign.github.io/raat-rani.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anushkaguptadesign.github.io/raat-rani.html">
+<meta property="og:image" content="https://anushkaguptadesign.github.io/img/og-raat.jpg">
+<meta property="og:image:alt" content="Raat Rani: a laced purple corset and gold brocade skirt in front of a violet arch">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a1850">
+</head>
+<body class="palace">
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#f9e2b4"/><stop offset=".6" stop-color="#e4ba79"/><stop offset="1" stop-color="#b17d3d"/></linearGradient>
+    <!-- plain weave, one over and one under -->
+    <pattern id="pw" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H20V20H0Z" fill="#300149"/><path d="M0 1H20V9H0ZM0 11H20V19H0Z" fill="#fed357"/><path d="M0 7.500H20V9H0ZM0 17.500H20V19H0Z" fill="#d9a42f"/><path d="M1 0H9V10H1ZM11 10H19V20H11Z" fill="#622d73"/><path d="M7.500 0H9V10H7.500ZM17.500 10H19V20H17.500Z" fill="#451a55"/></pattern>
+    <!-- arch top, 500 wide by 262 tall -->
+    <path id="ogee" d="M250 0C258 30 288 64 340 94C412 134 500 158 500 262H0C0 158 88 134 160 94C212 64 242 30 250 0Z"/>
+    <!-- one match lying down, head to the right; then numerals 1 to 4 laid out in matches -->
+    <g id="mt"><path d="M0-3.400H82V3.400H0Z" fill="url(#wood)" stroke="#140a14" stroke-width="1.600"/><ellipse cx="82" rx="10.500" ry="7.200" fill="#c3122f" stroke="#140a14" stroke-width="1.600"/><ellipse cx="80" cy="-2.600" rx="4.400" ry="1.400" fill="#fff" opacity=".55"/></g>
+    <g id="n1"><use href="#mt" transform="translate(12 30) rotate(-46) scale(.5)"/><use href="#mt" transform="translate(46 170) rotate(-90)"/><use href="#mt" transform="translate(46 86) rotate(-90)"/></g>
+    <g id="n2"><use href="#mt" transform="translate(0 84) rotate(90)"/><use href="#mt" transform="translate(0 168)"/><use href="#mt" transform="translate(84 84) rotate(180)"/><use href="#mt" transform="translate(84 2) rotate(90)"/><use href="#mt"/></g>
+    <g id="n3"><use href="#mt" transform="translate(84 168) rotate(180)"/><use href="#mt" transform="translate(84 86) rotate(90)"/><use href="#mt" transform="translate(84 84) rotate(180)"/><use href="#mt" transform="translate(84 2) rotate(90)"/><use href="#mt"/></g>
+    <g id="n4"><use href="#mt" transform="translate(84 86) rotate(90)"/><use href="#mt" transform="translate(84 84) rotate(180)"/><use href="#mt" transform="translate(0 82) rotate(-90)"/><use href="#mt" transform="translate(84 84) rotate(-90)"/></g>
+    <g id="fire"><path d="M0 2C-15-4-14-22-1-46C2-32 15-26 14-11C13-2 7 4 0 2Z" fill="#fed357" stroke="#140a14" stroke-width="1.600"/><path d="M0 0C-7-4-7-13 0-25C2-17 8-14 7-7C6-2 3 1 0 0Z" fill="#f4511e"/></g>
+    <g id="n5"><use href="#mt" transform="translate(84 168) rotate(180)"/><use href="#mt" transform="translate(84 86) rotate(90)"/><use href="#mt" transform="translate(0 84)"/><use href="#mt" transform="translate(0 82) rotate(-90)"/><use href="#mt"/></g>
+    <!-- dressmaking shears, two halves that turn on the screw at 62,30 -->
+    <g id="half-a"><path d="M57 25 112 17Q119 18 118 23L66 36Z" fill="#e6eaee" stroke="#140a14" stroke-width="2"/><path d="M66 24 57 37 36 43 30 36Z" fill="#c3122f" stroke="#140a14" stroke-width="2"/><ellipse cx="20" cy="45" rx="15" ry="10.500" transform="rotate(-14 20 45)" fill="none" stroke="#140a14" stroke-width="10"/><ellipse cx="20" cy="45" rx="15" ry="10.500" transform="rotate(-14 20 45)" fill="none" stroke="#c3122f" stroke-width="6.500"/><circle cx="62" cy="30" r="3.600" fill="#fed357" stroke="#140a14" stroke-width="1.600"/></g>
+    <g id="half-b"><path d="M57 35 112 43Q119 42 118 37L66 24Z" fill="#cfd6dc" stroke="#140a14" stroke-width="2"/><path d="M66 36 57 23 36 17 30 24Z" fill="#a50f28" stroke="#140a14" stroke-width="2"/><ellipse cx="22" cy="16" rx="13" ry="9" transform="rotate(14 22 16)" fill="none" stroke="#140a14" stroke-width="10"/><ellipse cx="22" cy="16" rx="13" ry="9" transform="rotate(14 22 16)" fill="none" stroke="#a50f28" stroke-width="6.500"/></g>
+    <!-- six-petal flower, leaf, berries and daisy, used by the corner ornaments -->
+    <g id="petal6"><path d="M0-10C17-22 21-44 0-68C-21-44-17-22 0-10Z"/><path d="M0-20V-50" stroke="var(--field, #fed357)" stroke-width="2.600" stroke-linecap="round"/></g>
+    <g id="flw"><use href="#petal6"/><use href="#petal6" transform="rotate(60)"/><use href="#petal6" transform="rotate(120)"/><use href="#petal6" transform="rotate(180)"/><use href="#petal6" transform="rotate(240)"/><use href="#petal6" transform="rotate(300)"/><circle r="11"/></g>
+    <g id="leaf"><path d="M0 0C10-17 32-22 54-10C42 8 18 13 0 0Z"/><path d="M6-1.500 44-9" stroke="var(--field, #fed357)" stroke-width="2.200" stroke-linecap="round"/></g>
+    <g id="branch"><path d="M122 62C152 60 176 48 200 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M128 60C134 48 136 40 134 28" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="133" cy="22" r="8"/><circle cx="116" cy="34" r="6"/><use href="#leaf" transform="translate(142 60) rotate(24) scale(.82)"/><use href="#leaf" transform="translate(152 56) rotate(-62) scale(.86)"/><use href="#leaf" transform="translate(176 45) rotate(14) scale(.72)"/><use href="#leaf" transform="translate(194 32) rotate(-38) scale(.8)"/></g>
+    <g id="daisy3"><path id="daisy1" d="M0-9C7-13 7-25 0-31C-7-25-7-13 0-9Z"/><use href="#daisy1" transform="rotate(30)"/><use href="#daisy1" transform="rotate(60)"/></g>
+    <g id="daisy"><use href="#daisy3"/><use href="#daisy3" transform="rotate(90)"/><use href="#daisy3" transform="rotate(180)"/><use href="#daisy3" transform="rotate(270)"/><circle r="8"/></g>
+  </defs>
+  <symbol id="sprig" viewBox="0 0 240 240"><g fill="currentColor"><use href="#flw" transform="translate(72 72)"/><use href="#branch"/><use href="#branch" transform="matrix(0 1 1 0 0 0)"/></g></symbol>
+  <symbol id="curl" viewBox="0 0 210 270"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M92 266C66 236 60 204 74 168C94 116 146 104 144 54C142 18 100 0 74 24C52 46 68 80 92 70C108 62 102 40 88 44"/><path d="M92 266C44 252 8 226 18 194C26 172 58 178 53 200C50 212 36 209 38 200"/></g><g fill="currentColor"><circle cx="160" cy="46" r="6"/><circle cx="162" cy="64" r="6.500"/><circle cx="158" cy="82" r="5.500"/><circle cx="151" cy="98" r="4.700"/><circle cx="142" cy="112" r="4"/><circle cx="153" cy="29" r="5"/><circle cx="142" cy="15" r="4"/><circle cx="128" cy="5" r="3.200"/><use href="#daisy" transform="translate(48 124) scale(.94)"/><use href="#daisy" transform="translate(120 178) scale(1.340)"/><use href="#leaf" transform="translate(94 258) rotate(-32) scale(1.150)"/></g></symbol>
+  <!-- one small emblem per collection -->
+  <symbol id="em-petal" viewBox="0 0 120 120"><g fill="currentColor"><path d="M60 58C40 40 42 14 60 4C78 14 80 40 60 58Z"/><path d="M58 60C34 66 12 54 6 36C26 26 50 36 58 60Z"/><path d="M62 60C86 66 108 54 114 36C94 26 70 36 62 60Z"/><path d="M58 63C46 86 26 94 14 88C16 68 36 58 58 63Z"/><path d="M62 63C74 86 94 94 106 88C104 68 84 58 62 63Z"/></g><path d="M60 62C46 74 48 96 60 114C72 96 74 74 60 62Z" fill="var(--shade)"/><circle cx="60" cy="61" r="7" fill="var(--field)"/></symbol>
+  <symbol id="em-raat" viewBox="0 0 120 120"><g fill="currentColor"><path d="M74 8A50 50 0 1 0 112 74A40 40 0 1 1 74 8Z"/><path d="M92 14 95.500 26 107 30 95.500 34 92 46 88.500 34 77 30 88.500 26Z"/><circle cx="74" cy="56" r="4"/><circle cx="104" cy="54" r="3"/></g></symbol>
+  <symbol id="em-aura" viewBox="0 0 120 120"><path d="M60 114C30 98 12 70 20 46C28 28 48 30 60 38C72 30 92 28 100 46C108 70 90 98 60 114Z" fill="currentColor"/><path d="M60 40C48 42 34 38 26 28C38 24 48 26 54 30C52 20 54 12 60 4C66 12 68 20 66 30C72 26 82 24 94 28C86 38 72 42 60 40Z" fill="#5f6f1c"/><g fill="var(--field)"><ellipse cx="42" cy="58" rx="2.600" ry="4.400"/><ellipse cx="60" cy="54" rx="2.600" ry="4.400"/><ellipse cx="78" cy="58" rx="2.600" ry="4.400"/><ellipse cx="50" cy="74" rx="2.600" ry="4.400"/><ellipse cx="70" cy="74" rx="2.600" ry="4.400"/><ellipse cx="60" cy="92" rx="2.600" ry="4.400"/></g></symbol>
+  <symbol id="em-carnival" viewBox="0 0 300 70"><path d="M0 8C80 44 220 44 300 8" fill="none" stroke="#140a14" stroke-width="3"/><path d="M14 14 44 25 22 48Z" fill="#fed357"/><path d="M56 28 88 34 66 60Z" fill="#e8432e"/><path d="M102 35 134 36 116 66Z" fill="#fff"/><path d="M150 36 182 35 168 66Z" fill="#f56fa0"/><path d="M196 34 228 28 220 60Z" fill="#fed357"/><path d="M242 25 272 15 266 48Z" fill="#e8432e"/></symbol>
+</svg>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <!-- night-blooming jasmine, cut from paper: five petals that fan out of a bud -->
+  <g id="jas-petal"><path class="jas__sh" d="M0 6C-23-8-29-44 0-92C29-44 23-8 0 6Z"/><path class="jas__p" d="M0 6C-23-8-29-44 0-92C29-44 23-8 0 6Z"/><path class="jas__v" d="M0-20V-64"/></g>
+  <g id="jasmine"><g class="jas" style="--turn:-144deg"><use href="#jas-petal"/></g><g class="jas" style="--turn:144deg"><use href="#jas-petal"/></g><g class="jas" style="--turn:-72deg"><use href="#jas-petal"/></g><g class="jas" style="--turn:72deg"><use href="#jas-petal"/></g><g class="jas" style="--turn:0deg"><use href="#jas-petal"/></g><g class="jas__eye"><circle r="13" fill="#efc35c" stroke="#140a14" stroke-width="3"/><circle r="4.500" fill="#7c2430"/></g></g>
+  <g id="jas-leaf"><path d="M0 0C20-18 24-58 0-104C-24-58-20-18 0 0Z" fill="#2f7258" stroke="#fff7e6" stroke-width="5" stroke-linejoin="bevel" paint-order="stroke"/><path d="M0-8V-84" fill="none" stroke="#a9dcc0" stroke-width="2.400" stroke-dasharray="7 6"/></g>
+  <!-- one eyelet; one tassel -->
+  <g id="eye"><circle r="23" fill="#140a14"/><circle r="19.500" fill="#f0c55f"/><circle r="13" fill="#a8741f"/><circle r="10.500" fill="#170820"/></g>
+  <g id="tass"><g fill="#f0c55f" stroke="#140a14" stroke-width="2.200"><path d="M-3 0H3V7H-3Z"/><circle cy="18" r="12.500"/><circle cy="18" r="6" fill="#4a1d7a"/><path d="M-15 31C-9 41 9 41 15 31L18 36C12 50-12 50-18 36Z"/><circle cx="-16" cy="46" r="3.600"/><circle cx="-6" cy="51" r="3.600"/><circle cx="6" cy="51" r="3.600"/><circle cx="16" cy="46" r="3.600"/></g></g>
+  <!-- a dome on the palace roof, one unit square to a pixel of the skyline -->
+  <g id="dome"><path d="M-44 2V-32H-52V-40H-42C-60-60-48-86 0-116C48-86 60-60 42-40H52V-32H44V2Z"/><path d="M-2.500-112V-140H2.500V-112Z"/><circle cy="-126" r="5.500"/><circle cy="-139" r="3.500"/></g>
+  <path id="lit" d="M0-26C4-20 9-17 9-9V4H-9V-9C-9-17-4-20 0-26Z"/>
+  <pattern id="merlon" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M3 20V9C3 5 8 4 12 0C16 4 21 5 21 9V20Z" fill="#1b1038"/></pattern>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__home" href="index.html" aria-label="Anushka Gupta, home">
+    <svg viewBox="0 0 120 60" aria-hidden="true"><use href="#half-b" class="half half--b"/><use href="#half-a" class="half half--a"/></svg>
+    <span>Anushka Gupta</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#collections">Work</a>
+    <a href="index.html#about">Me</a>
+    <a href="#contact">Say hi</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="label hero raat" data-scene="pass" style="view-transition-name:raat" aria-labelledby="h-raat">
+  <span class="frame"></span>
+  <svg class="orn" viewBox="0 0 240 240" aria-hidden="true"><use href="#sprig"/></svg>
+  <svg class="orn orn--r" viewBox="0 0 240 240" aria-hidden="true"><use href="#sprig"/></svg>
+  <h1 class="sr" id="h-raat">Raat Rani <span lang="hi">रात रानी</span></h1>
+  <span class="stack" aria-hidden="true"><i>रा</i><i>त</i></span>
+  <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRvgBAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMkAAAARX6CgbRs2Nwh/bbeICAOuHvQnAFWSbdXOuvAwzKCei2Zy0RwdFc0+LpYdMzPjmc979+5T7w8i+j8BMo7uDshc7yA0rQBZ0xmQN314fQJZr9j0DUSmP0DWGeDQdAM8hoaSAw6bDGeUB4aPhLACb17vCbHhG3h0WYMDxn5zadMA+a9i2gXwGOyMlf2tx90OmNf0uqQ1Ug8lF0h/aUT6jnSL6b0rwprVJ1WmvHYecx4KZMpJqshqwWek3eNwbtZ2GJeytk5ND9oiJQMAVlA4IAgBAABQBwCdASofACQAPt1cpEyopSMiMAgBEBuJZADB/5a6HYAHaiOHlq1y9LBONoOk+oea4nmZumcWi4nuwyFs2fgISc4AAP7+zLLfgh1+EsxLEtvcM0zWccJjCPForN8xoa7a6lY2xBLVB9nvUrD8UdBx0/IwzhOogQK8HOVoIW60kiYmbZJziluudSFrhh49nhoJ/m0xEPH9yWBP2JbVj1vcDh2jKmUpDaqh99SnkgyhFy0kWUbwcZsKDwotg7Q3BJ0Td4cJLheHaBolTsMnUtlCfCD8Oymk8NmVc0OdNkrMuy7LEae6xkoLpvkD9uEF9VA/7JOYidz3/E6LMKM/40z9xQyl20XAAAA=)" class="lq fig fig--print" src="img/raat-print.webp" fetchpriority="high" srcset="img/raat-print-s.webp 560w, img/raat-print.webp 981w" sizes="(max-width:760px) 90vw, (max-aspect-ratio:1/1) 80vw, 76vh" width="981" height="1150" decoding="async" alt=""><img style="--lq:url(data:image/webp;base64,UklGRioCAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMkAAAARX6CgbRs2Nwh/bbeICAOuHvQnAFWSbdXOuvAwzKCei2Zy0RwdFc0+LpYdMzPjmc979+5T7w8i+j8BMo7uDshc7yA0rQBZ0xmQN314fQJZr9j0DUSmP0DWGeDQdAM8hoaSAw6bDGeUB4aPhLACb17vCbHhG3h0WYMDxn5zadMA+a9i2gXwGOyMlf2tx90OmNf0uqQ1Ug8lF0h/aUT6jnSL6b0rwprVJ1WmvHYecx4KZMpJqshqwWek3eNwbtZ2GJeytk5ND9oiJQMAVlA4IDoBAADQBwCdASofACQAPt1goUyopiKiMBqqqRAbiWwAwCVBUB4VjKGYIiTI10eM5Bbik3zCuG8QXlC3r85QNbGpJqGNv1dyH9WlAAD+/syy32TkzS2n2sPIkyU7aOZ4iQMG0R6Jbhapy3gtmWrL9OnNawoNmx9DWok9lW9sYi0yoUV3rLcceDPjvWoEbHUz98sZywb6uaxVZkkvNsVu6CN8xnH+e72g8gn5C9cYQ9seB5SmfI/JKS0RDDRsEguCguKtWKE7Rw9zLW1jvA0Ne+jXxI2qQ/aUpbzIM90OouN+LrF1CVQIjz64mzBaN6Gf+ZM1DfAO2/xti1KBfxrs7HSo1nBKB2zvcTPuSxu/AhGMi2y44GU96U2jM3I/75Qb/xPLsH5X810/fzbA3ONTv9/UriUIIShrJk/wY1oAAA==)" class="lq fig fig--colour" src="img/raat-colour.webp" fetchpriority="high" srcset="img/raat-colour-s.webp 560w, img/raat-colour.webp 981w" sizes="(max-width:760px) 90vw, (max-aspect-ratio:1/1) 80vw, 76vh" width="981" height="1150" decoding="async" alt="Model seated, looking over the shoulder: purple brocade corset laced up the back with gold cord, gold brocade skirt"></span>
+  <span class="stack" aria-hidden="true"><i>रा</i><i>नी</i></span>
+  <svg class="spray" viewBox="-150 -150 300 300" aria-hidden="true"><path class="twig" d="M-150 60C-90 40-40 70 0 20S70-50 104-96"/><use href="#jas-leaf" transform="translate(-70 54) rotate(-28) scale(.8)"/><use href="#jas-leaf" transform="translate(20 0) rotate(72) scale(.9)"/><use href="#jasmine" transform="translate(98 -92) rotate(20) scale(.52)"/><use href="#jasmine" transform="translate(-86 44) rotate(-12) scale(.72)"/><use href="#jasmine" transform="translate(22 6) rotate(14) scale(1)"/></svg>
+  <svg class="spray spray--r" viewBox="-150 -150 300 300" aria-hidden="true"><path class="twig" d="M-150 60C-90 40-40 70 0 20S70-50 104-96"/><use href="#jas-leaf" transform="translate(-60 52) rotate(-40) scale(.8)"/><use href="#jas-leaf" transform="translate(44 -30) rotate(84) scale(.8)"/><use href="#jasmine" transform="translate(-92 46) rotate(-30) scale(.6)"/><use href="#jasmine" transform="translate(0 18) rotate(30) scale(.86)"/></svg>
+</section>
+<div class="snipline" data-scene="pass" aria-hidden="true"><span class="snip"><svg viewBox="0 0 120 60"><use href="#half-b" class="half half--b"/><use href="#half-a" class="half half--a"/></svg></span></div>
+
+<section class="field on-night night zig" data-scene="pass" aria-labelledby="h-night">
+  <div class="board"><div class="sheet" style="--bh:62;--mbh:165">
+    <span class="p moon" style="--x:47;--y:2;--w:50;--f:-9;--mx:6;--my:70;--mw:88" aria-hidden="true"></span>
+    <svg class="branch" viewBox="0 0 100 64" aria-hidden="true">
+      <path class="twig" d="M108-6C97 3 92 12 82 17S66 27 60 37S53 53 45 57M82 17C78 9 72 6 66 7M70 25C76 33 84 37 92 37M60 37C65 45 72 51 80 52M55 47C54 41 52 36 48 32"/>
+      <use href="#jas-leaf" transform="translate(88 13) rotate(150) scale(.075)"/><use href="#jas-leaf" transform="translate(77 20) rotate(-64) scale(.07)"/><use href="#jas-leaf" transform="translate(84 36) rotate(20) scale(.075)"/><use href="#jas-leaf" transform="translate(65 30) rotate(-80) scale(.075)"/><use href="#jas-leaf" transform="translate(71 50) rotate(190) scale(.07)"/><use href="#jas-leaf" transform="translate(51 53) rotate(172) scale(.066)"/>
+      <use href="#jasmine" style="--a:.12" transform="translate(98 8) rotate(-14) scale(.06)"/>
+      <use href="#jasmine" style="--a:.16" transform="translate(65 7) rotate(-20) scale(.064)"/>
+      <use href="#jasmine" style="--a:.2" transform="translate(84 15) rotate(30) scale(.052)"/>
+      <use href="#jasmine" style="--a:.24" transform="translate(93 37) rotate(12) scale(.074)"/>
+      <use href="#jasmine" style="--a:.28" transform="translate(74 22) rotate(-8) scale(.08)"/>
+      <use href="#jasmine" style="--a:.32" transform="translate(81 53) rotate(40) scale(.068)"/>
+      <use href="#jasmine" style="--a:.35" transform="translate(68 45) rotate(6) scale(.046)"/>
+      <use href="#jasmine" style="--a:.38" transform="translate(48 31) rotate(-30) scale(.052)"/>
+      <use href="#jasmine" style="--a:.41" transform="translate(60 35) rotate(16) scale(.09)"/>
+      <use href="#jasmine" style="--a:.44" transform="translate(45 57) rotate(-12) scale(.066)"/>
+      <use href="#jasmine" style="--a:.47" transform="translate(54 50) rotate(25) scale(.052)"/>
+    </svg>
+    <h2 class="night__say" id="h-night"><span>Owns</span> <span>the</span> <span>night</span></h2>
+    <span class="woven night__tag">Raat ki rani, night-blooming jasmine</span>
+  </div></div>
+</section>
+
+<section class="lace" data-scene="pin" aria-labelledby="h-lace">
+  <div class="lace__stage"><div class="lace__in">
+    <a class="shot shot--l" href="img/raat-laces-1500.webp" data-view="palace" data-caption="Tied-up back"><span><img class="lq" style="--lq:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoTABwAPt1gp04opaMiKA1REBuJaACpI6AAb8iaMPUGObgfsN+HWmebPvUAAP5e18rjpoqq/vuAaX2yj/shETs45noTAfVDlFVqWb3PLbXb2n3XP7D54B5vq1GTuxHzxK73f63HemKPNdjjQqLRc9MtdfcBd2bJyZLf6XTmVuSBRWrDp5dEugw5F85Uq3dDXZz1u/JdJXMbh2WXfAAAAA==)" src="img/raat-laces-1500.webp" srcset="img/raat-laces-760.webp 760w, img/raat-laces-1500.webp 1000w" sizes="(max-aspect-ratio:1/1) 46vw, 50vh" width="1000" height="1500" alt="Back of the purple corset, laced with gold cord and tied in a bow, tassel hanging on the gold skirt" loading="lazy" decoding="async"></span></a>
+    <a class="shot shot--r" href="img/raat-rest-1500.webp" data-view="palace" data-caption="Raat Rani"><span><img class="lq" style="--lq:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAQBgCdASoUABwAPt1cpUyopSOiMAgBEBuJaACdMoSBSCnIKn3Qy6rVHl35GoqDzL6p+KHPFrCP6AAA/vHcL9E7wKtigqI05xbHmseXIkk5nQoC9OEgwDqmOn6HnWvCIAq99GF5BTo79EKi/dLkd187RfeMlz8jsKAZHYn6NSWeykksiLI7JfT17ZGFiyxRpAS/Ule35G8dOF/oQndSmIKsk23EJuuCQWyCKzjQ4uCq64psZTFtYAAA)" src="img/raat-rest-1500.webp" srcset="img/raat-rest-760.webp 760w, img/raat-rest-1500.webp 1073w" sizes="(max-aspect-ratio:1/1) 46vw, 54vh" width="1073" height="1500" alt="Model seated, seen from behind, the lacing running down to a gold tassel" loading="lazy" decoding="async"></span></a>
+    <div class="half2 half2--l"><img class="lq" style="--lq:url(data:image/webp;base64,UklGRqABAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSIwAAAARV6CgjSQ1dgoYn0V8RARI/oddYwXc1tq2ND9OmTZUlIEBYjVVeh+BLi4DaOfy97F3Tf4XmyCi/xMg6Mlg3yoZY6Tyf9goKm9AJvwrAERRd/EHAPkHPaaIU7RTeCmcFAaTGosFa6cIU3gp3BROadwUYYpRCuhMpggEkToLBNlozBSkJkhHJLevQ11TAFZQOCDuAAAAkAYAnQEqFAAkAD7ZUqRMqCQjojAarVEAGwlAGGqmbHoPIaOSKPmpEE3qbASgq/ITGx7kXidwOjpiXGqDcACawWgcQTFY05/jOpu1uBca29avSshDGP5g6S38lyBxdaIo6+UO5Mpobfwk2cjcx2hJd4a1iO5d7AO5rhcpeb/Wc+D48WoGishmj5P9b4iHs4CkcmLCD+O/AYg63pqDxNqme8OIfkSKLM60jQp2lYnEtP38UH9BzTWP/hEb84gaW9EfIeNFKO17syPY88ElbctCRCNgZ3ICaqvARtVkVNZOX37U59o8eycopC/c0STwAA==)" src="img/raat-panel.webp" width="748" height="1315" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 748 1315" aria-hidden="true"><use href="#placket"/></svg></div>
+    <div class="half2 half2--r"><img class="lq" style="--lq:url(data:image/webp;base64,UklGRqABAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSIwAAAARV6CgjSQ1dgoYn0V8RARI/oddYwXc1tq2ND9OmTZUlIEBYjVVeh+BLi4DaOfy97F3Tf4XmyCi/xMg6Mlg3yoZY6Tyf9goKm9AJvwrAERRd/EHAPkHPaaIU7RTeCmcFAaTGosFa6cIU3gp3BROadwUYYpRCuhMpggEkToLBNlozBSkJkhHJLevQ11TAFZQOCDuAAAAkAYAnQEqFAAkAD7ZUqRMqCQjojAarVEAGwlAGGqmbHoPIaOSKPmpEE3qbASgq/ITGx7kXidwOjpiXGqDcACawWgcQTFY05/jOpu1uBca29avSshDGP5g6S38lyBxdaIo6+UO5Mpobfwk2cjcx2hJd4a1iO5d7AO5rhcpeb/Wc+D48WoGishmj5P9b4iHs4CkcmLCD+O/AYg63pqDxNqme8OIfkSKLM60jQp2lYnEtP38UH9BzTWP/hEb84gaW9EfIeNFKO17syPY88ElbctCRCNgZ3ICaqvARtVkVNZOX37U59o8eycopC/c0STwAA==)" src="img/raat-panel.webp" width="748" height="1315" alt="Purple Banarasi brocade with gold borders and motifs, cut into the two halves of the corset" loading="lazy" decoding="async"><svg viewBox="0 0 748 1315" aria-hidden="true"><g id="placket"><path d="M8 247H78V1292H8Z" fill="#35105c"/><path d="M71 252V1288M15 252V1288" fill="none" stroke="#e9c987" stroke-width="3.400" stroke-dasharray="15 11"/><use href="#eye" x="43" y="296"/><use href="#eye" x="43" y="484"/><use href="#eye" x="43" y="672"/><use href="#eye" x="43" y="860"/><use href="#eye" x="43" y="1048"/><use href="#eye" x="43" y="1236"/></g></svg></div>
+    <svg class="cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><path id="cord-a" vector-effect="non-scaling-stroke" d="M0 0L100 20L0 40L100 60L0 80L100 100"/><path id="cord-b" vector-effect="non-scaling-stroke" d="M100 0L0 20L100 40L0 60L100 80L0 100Q50 104 100 100"/><path id="cord-c" vector-effect="non-scaling-stroke" d="M0 0L100 0"/></defs>
+      <use class="c1" href="#cord-c"/><use class="c2" href="#cord-c"/><use class="c3" href="#cord-c"/><use class="c1" href="#cord-a"/><use class="c2" href="#cord-a"/><use class="c3" href="#cord-a"/><use class="c1" href="#cord-b"/><use class="c2" href="#cord-b"/><use class="c3" href="#cord-b"/>
+    </svg>
+    <svg class="bow" viewBox="-100 -50 200 190" aria-hidden="true">
+      <defs><path id="bow-l" d="M0 0C-30-48-94-46-86-8C-80 24-30 16 0 0"/><path id="bow-r" d="M0 0C30-46 90-50 86-12C80 20 32 18 0 0"/><path id="bow-t" d="M0 2C-8 24-34 34-28 66"/><path id="bow-u" d="M0 2C10 26 34 44 24 84"/></defs>
+      <g class="bow__tails"><use class="c1" href="#bow-t"/><use class="c2" href="#bow-t"/><use class="c3" href="#bow-t"/><use class="c1" href="#bow-u"/><use class="c2" href="#bow-u"/><use class="c3" href="#bow-u"/><g transform="translate(-28 64)"><use class="bow__tass" href="#tass"/></g><g transform="translate(24 82)"><use class="bow__tass" href="#tass"/></g></g>
+      <g class="bow__loops"><use class="c1" href="#bow-l"/><use class="c2" href="#bow-l"/><use class="c3" href="#bow-l"/><use class="c1" href="#bow-r"/><use class="c2" href="#bow-r"/><use class="c3" href="#bow-r"/><ellipse rx="12" ry="10" fill="#f0c55f" stroke="#140a14" stroke-width="2.200"/></g>
+    </svg>
+    <h2 class="lace__say" id="h-lace">Once a saree</h2>
+  </div></div>
+</section>
+
+<section class="draw" data-scene="pin" aria-labelledby="h-draw">
+  <h2 class="sr" id="h-draw">The drawing</h2>
+  <div class="draw__stage">
+    <span class="arch-photo draw__arch draw__arch--b" aria-hidden="true"></span><span class="arch-photo draw__arch" aria-hidden="true"></span>
+    <div class="draw__figure">
+      <img style="--lq:url(data:image/webp;base64,UklGRrYBAABXRUJQVlA4WAoAAAAQAAAAEAAAIwAAQUxQSJ8AAAARX6CgbSM3dQj2+k9EhLyC4R0o4Fbbtqx58A8qRvhHoKWjdzag996h9LiO8HXx5B7ve7/YBBH9nwBJ11WZFXzK6EHOmIAzVlA0zqBkPEPfeIPdP/qAR+MrkgA+qMU6ADEf1IBpoDeoG2fQjz0aT0A2eAOcpASgLmkV+JT0GuCUfBl1rTB96sXCfUZyr9ZjqvxpFKWu4SRdAX2Fm/ttWgIAVlA4IPAAAABwBgCdASoRACQAPt1cqU+opKOiMBVYARAbiWIAg3M68COyAqgPcymXIHAgPFEBUvFDL+wrLnE4P1zC2AAA/oz9MN/29YVKSMYn9OaVybsJBIVcsvS0YJOiXiiECq9fTLENmdVDJWzy8IvoqpFyIRXyds/votRmmCaKlG/yC27e3D+Nc3gUOXP/4HAD2PVYST8hognU1LGwvse6VSoerG1dQ5oWBnfoAS/BtQqdM3GRA72X0WCl/v5P6Q89EdEiWfwWI97UYck6t0Ry4hgfysjZsHTMinVf34LEljck4aGb/eWnsmIc5n/9lRAJqwS8AAA=)" class="lq cut" src="img/raat-drawing.webp" width="653" height="1395" alt="Fashion illustration of the outfit: purple corset with two sharp peaks and a pointed waist, gold skirt flaring from the knee" loading="lazy" decoding="async">
+      <svg class="draw__threads" viewBox="0 0 653 1395" aria-hidden="true">
+        <g class="wide"><path style="--a:.04" d="M254 296Q-60 330-420 170" pathLength="1"/><path style="--a:.18" d="M352 432Q720 470 1060 300" pathLength="1"/><path style="--a:.32" d="M232 520Q-120 660-600 640" pathLength="1"/><path style="--a:.46" d="M420 800Q800 900 1180 760" pathLength="1"/><path style="--a:.6" d="M110 1090Q-160 1200-470 1090" pathLength="1"/></g>
+        <g class="slim"><path style="--a:.04" d="M254 296Q120 230 60 130" pathLength="1"/><path style="--a:.18" d="M352 432Q560 430 640 340" pathLength="1"/><path style="--a:.32" d="M232 520Q90 560 20 660" pathLength="1"/><path style="--a:.46" d="M420 800Q560 800 640 760" pathLength="1"/><path style="--a:.6" d="M150 1150Q120 1300 170 1440" pathLength="1"/></g>
+      </svg>
+      <ul>
+        <li class="tack" style="--a:.1;--x:-64;--y:10;--r:-4deg;--mx:6;--my:7">Sharp peaked bust cups</li>
+        <li class="tack" style="--a:.24;--x:162;--y:19;--r:3deg;--mx:94;--my:20">Corselet, six panels</li>
+        <li class="tack" style="--a:.38;--x:-92;--y:45;--r:3deg;--mx:2;--my:46"><span>Tied-up</span> back</li>
+        <li class="tack" style="--a:.52;--x:180;--y:52;--r:-3deg;--mx:87;--my:53">Asymmetrical fish cut</li>
+        <li class="tack" style="--a:.66;--x:-72;--y:75;--r:-3deg;--mx:28;--my:101">Antique gold brocade</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#1b1038"><path d="M-400 146H1840V181H-400Z"/><path d="M-400 128H1840V148H-400Z" fill="url(#merlon)"/>
+      <use href="#dome" transform="translate(720 136) scale(.92)"/><use href="#dome" transform="translate(604 140) scale(.56)"/><use href="#dome" transform="translate(836 140) scale(.56)"/><use href="#dome" transform="translate(430 142) scale(.72)"/><use href="#dome" transform="translate(1010 142) scale(.72)"/><use href="#dome" transform="translate(326 144) scale(.42)"/><use href="#dome" transform="translate(1114 144) scale(.42)"/><use href="#dome" transform="translate(164 142) scale(.82)"/><use href="#dome" transform="translate(1276 142) scale(.82)"/><use href="#dome" transform="translate(20 144) scale(.5)"/><use href="#dome" transform="translate(1420 144) scale(.5)"/></g>
+    <g fill="#ffcf6a"><use href="#lit" x="720" y="134"/><use href="#lit" x="696" y="136"/><use href="#lit" x="744" y="136"/><use href="#lit" x="430" y="140"/><use href="#lit" x="1010" y="140"/><use href="#lit" x="164" y="138"/><use href="#lit" x="1276" y="138"/></g>
+  </svg>
+</section>
+
+<section class="field on-wall wall zig" aria-labelledby="h-wall">
+  <h2 class="sr" id="h-wall">The outfit, in the palace windows</h2>
+  <div class="board"><div class="sheet" style="--bh:166;--mbh:872">
+    <a class="p win" href="img/raat-front-1500.webp" data-view="palace" data-caption="Sharp peaked bust cups" data-in style="--x:4.500;--y:18;--w:21;--h:35;--mx:7;--my:146;--mw:50;--mh:84"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-front-1500.webp" srcset="img/raat-front-760.webp 760w, img/raat-front-1500.webp 925w" sizes="(max-width:760px) 54vw, 21vw" width="925" height="1500" alt="Model from the front: purple corset with two sharp peaks, gold necklace, gold brocade skirt" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoRABwAPtVaokyoJSMiMAwBABqJbACdL9SVfWtlfsozmbnzryqlaiBp9jgAAP7v10eeHpdJlR4E+b1WGQLp1zPexysv4ZP2HlKR57oYU1GV7UPj2B7nMvUpf0AYoveWEM80DHQAkQQ3mJlO4lz5PLOQxcqd+N/gc1ece/uLCb0zFft3Csn2Po0QzPEU9qTlJ0tPkOB/y5lxJ/sEeAA=);--lqp:50% 20%;--lqs:cover;object-position:50% 20%"></span></a>
+    <a class="p win" href="img/raat-flare-1500.webp" data-view="palace" data-caption="Asymmetrical fish cut" data-in style="--x:33.500;--y:8;--w:33;--h:58;--mx:16;--my:14;--mw:68;--mh:116"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-flare-1500.webp" srcset="img/raat-flare-760.webp 760w, img/raat-flare-1500.webp 803w" sizes="(max-width:760px) 72vw, 33vw" width="803" height="1499" alt="Model turning, the gold skirt flared out into a wide fish tail" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoPABwAPt1cp0yopSOiMAgBEBuJbACdMoAKC71kuFkfU4rKefwAAPyred7xcMnZwiVmJV2VRiV2sXwTgAG+7LkQ0fBGxq9VlX+Tg4aUHjn7ZaSZf2VG+nHFWRFQhYR7yHihAPx/1cHmpPDmuqsWapWYeFQY/1lJEG6ZVhOWoNWH+JvxNLs9hquwKN+9skoBagtnaAAA);--lqp:50% 60%;--lqs:cover;object-position:50% 60%"></span></a>
+    <a class="p win" href="img/raat-look-1500.webp" data-view="palace" data-caption="Raat Rani" data-in style="--x:74;--y:14;--w:22;--h:29;--mx:24;--my:252;--mw:69;--mh:90"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-look-1500.webp" srcset="img/raat-look-760.webp 760w, img/raat-look-1500.webp 1158w" sizes="(max-width:760px) 74vw, 24vw" width="1158" height="1499" alt="Model seated on the floor, looking over the shoulder, gold tassel at the back" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADQBQCdASoWABwAPt1kqU+opSOiKAqpEBuJbACdMoR+FfgAvCGeC8gTdLFZJTjCn+sxFGkp52SUAP77p2WjNjY5Vb4pFY8cOXThsmMDz+Fald4gT5RVvG/F4vPYO29ZibeL2QDkrq7Yd1rg8Mob3FOPmPYR5DtGXIBIr23Js7Ij3QANFhhOdVW3TaKCKI/+cuNW5Xz+HSdURXL6mlzlN2lpuDnIyV7/HXPoyvJKXqkSFCwbWykzrJ4cCC2E8/1Yjvq5HWjBFjSrR8CoLz0hP2skCFe1gCyCWdRIAA==);--lqp:60% 50%;--lqs:cover;object-position:60% 50%"></span></a>
+    <a class="p win win--pop" href="img/raat-cut-side.webp" data-view="palace" data-caption="From the side" data-in style="--x:75;--y:63;--w:19;--h:27;--mx:33;--my:812;--mw:44;--mh:54"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"></span><img class="lq" style="--lq:url(data:image/webp;base64,UklGRowBAABXRUJQVlA4WAoAAAAQAAAADQAAIwAAQUxQSJsAAAARX6CgbSQUvwNmiIiAxX3DG8sG1Nq2lkcnzODTRDz7ZMD/HQx79oyKUTHTKW9eERH9nwDgeAZgqDlgQ0vApbaAF+0AlzoClnQWGOoycKeb0Fbv4TJ6jV7UZbhUE9hTl6MTeFFn4U3NwruaiQpwqZZhQ+3AkprAtLoMQ3UWltQELtVZeFc34VuVpv8zwyC3ERRfg8pn0PkJlv+CewBWUDggygAAAJAFAJ0BKg4AJAA+3ValTKikI6I1WAgBEBuJagCdMoSCusAKMUs1SM+Dv4gvHSwhWthQ4vwAAP6vjiD/lFpfpScsIsHVJApV0D1Hah8DDba7X0LeoL+vXcv4NQwE2Y36F2ssxUgZZyK+hnAhnXiLm/F/lHuZvhNpybhwXkU30mM3ZM1xyVHNfLoL/xZjkFb4pakSbzZ++MlY6LqrOltCrFCaAE/6QbpSfU3u08rixijm2ITKtkyL5kzezlp5UeRRaV48nch6do/hYAA=)" src="img/raat-cut-side.webp" srcset="img/raat-cut-side-s.webp 321w, img/raat-cut-side.webp 554w" sizes="(max-width:760px) 32vw, 14vw" width="554" height="1381" alt="Model in profile, long hair over the laced back, stepping out of a palace window" loading="lazy" decoding="async"></a>
+    <a class="p win" href="img/raat-turn-1500.webp" data-view="palace" data-caption="The skirt in motion" data-in style="--x:39;--y:80;--w:35;--h:50;--mx:10;--my:496;--mw:80;--mh:112"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-turn-1500.webp" srcset="img/raat-turn-760.webp 760w, img/raat-turn-1500.webp 1033w" sizes="(max-width:760px) 82vw, 36vw" width="1033" height="1500" alt="Model spinning, hair and gold skirt flying" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoTABwAPt1epUyopSOiMAgBEBuJaACdM5M8IkAAIW/+UOV+9sJWjmrdQ6yEyAAAwkALvU3kPws2dkDAMPlRaa9Boqmc7mP/VpQStUtmBhHIK64QgFCL9ClmyhpAS/P8UTlN/fis6N5+cdmvPFJyWBnSxw2LBu9/1BcBFYv0nZZjNyvzJtRsJ66BYtk1Z6QSQQTCvk+LBmJz8T3wvlrFRrAAAAA=);--lqp:50% 50%;--lqs:cover;object-position:50% 50%"></span></a>
+    <a class="p win" href="img/raat-arms.webp" data-view="palace" data-caption="Tied-up back" data-in style="--x:78.500;--y:100;--w:17;--h:33;--mx:7;--my:628;--mw:42;--mh:80"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-arms.webp" width="756" height="1500" alt="Model from behind with raised arms, corset laced up the back" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoOABwAPt1cpkyopSOiMAgBEBuJbACdMoR3ACZufzjDxtcxsAAA/q8kagsbGlQF0bVEc/81QwMt4iSxQxmoWos/JdT/NibyFE8Cv+OYU0YN+ZPcIIFH33XWgvtjZogo0zSirP1UbECO8g7mt6l/4bNdZ81Eq2OY3s99fa0EXYKwY3iiGNFhELcffWkAAA==);--lqp:50% 30%;--lqs:cover;object-position:50% 30%"></span></a>
+    <a class="p win" href="img/raat-corset-1500.webp" data-view="palace" data-caption="Upcycled Banarasi" data-in style="--x:6;--y:128;--w:19;--h:29;--mx:57;--my:642;--mw:37;--mh:64"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-corset-1500.webp" srcset="img/raat-corset-760.webp 760w, img/raat-corset-1500.webp 946w" sizes="(max-width:760px) 42vw, 19vw" width="946" height="1501" alt="The corset up close, gold motifs woven in rows down the purple panels" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoSABwAPt1epkyopSOiMAgBEBuJaACdMoSCmCP9LUTx2q9GatDbiulXBgAA/sPX8rT2YvwZBb6HeWw5OkuuAsKeCWeE9pJscCO8/A71btgaC9iFAsRIbpxIpGy1HX4H8qHfjy+4mXRTwX/iNlPjT8qcxswKxHent7rvbdfUs/Yc7KVZtBT8xjwUCdWrt66zcK3jQSkN0WAAAA==);--lqp:50% 40%;--lqs:cover;object-position:50% 40%"></span></a>
+    <a class="p win" href="img/raat-hem-1500.webp" data-view="palace" data-caption="Antique gold brocade" data-in style="--x:33;--y:138;--w:38;--h:23;--mx:8;--my:726;--mw:84;--mh:56"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-hem-1500.webp" srcset="img/raat-hem-760.webp 760w, img/raat-hem-1500.webp 1500w" sizes="(max-width:760px) 86vw, 38vw" width="1500" height="1024" alt="Hem of the gold brocade skirt spread wide over jewelled sandals" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASocABMAPt1cpkyopSOiMAgBEBuJagCdMw4/F66AX7RS35iWhfoVveL61A9ZDFTsQAD+XcG3KUrCITuGUH4BL0/LTFXpadFsuHw6nkifnFP2HdvrIwAU/XWgrmKZ5gNFxm5X2bzBPrl55ydOD4hhUOTTzQcCp1bw0qHksD7ZSUuZrcbwlW9jPT0HiY5kHhLZFypt93nTBrA6Xce4AAA=);--lqp:50% 100%;--lqs:cover;object-position:50% 100%"></span></a>
+    <a class="p win" href="img/raat-hands-1500.webp" data-view="palace" data-caption="Corselet, six panels" data-in style="--x:78;--y:141;--w:18;--h:21;--mx:54;--my:362;--mw:40;--mh:52"><svg class="win__frame" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true"><use href="#win"/></svg><span class="win__room"><img class="lq" src="img/raat-hands-1500.webp" srcset="img/raat-hands-760.webp 760w, img/raat-hands-1500.webp 1186w" sizes="(max-width:760px) 44vw, 18vw" width="1186" height="1500" alt="Corset from the front, a gold saree border down the middle" loading="lazy" decoding="async" style="--lq:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBQCdASoWABwAPt1ipk2opaMiMBgIARAbiWwAnTKCWAAFMnck0eQi4fG4zqSpO8wfevLeAAD8XIxKfsFUrmjOl9x2xanA3SU1fS+15uWpMX1Oo+LvzBf41JEnknOzbynXc/eibctZBecE/9LDHhZA3sQKHYJqN4/HGJzrDj2Zzq1D4i7McHeD2uPq9zNHubq6TOzOsE2Hic3FV30C/Jx8Qw8PAnAaYFZ+JPnNalgKxfQ65W5DUhvQz8MgAA==);--lqp:50% 30%;--lqs:cover;object-position:50% 30%"></span></a>
+    <a class="p" href="img/raat-cut-back.webp" data-view="palace" data-caption="Tied-up back" style="--x:62;--y:34;--w:14.500;--mx:60;--my:158;--mw:35;--r:2deg;--mr:3deg;--f:-6;z-index:6" data-scene="pass" data-in="up"><img style="--lq:url(data:image/webp;base64,UklGRsoBAABXRUJQVlA4WAoAAAAQAAAADwAAIwAAQUxQSKcAAAARX6CgjSQ1dRYYnz8iAnCpFhd+LMCtrT0B8nCXzrVlBe8ZwLVmBO/d3Sp3h7zxkjBDRP8nABi8bSB+czzx4Tzsh4c/5yCo9sBnVAX112oLUB90COBPV6MvNbrKbGVe1QLgXSX1EH38x6JMSaYU+Mr8quVAUFugU7UHBqNxmIlWYSV6gK3IAl4TxbwnyvlMtPCdGOc3ccpf4oGdxDj1QU+Hi6Fr9qQbAABWUDgg/AAAABAGAJ0BKhAAJAA+3VSlTKikI6I1WAgBEBuJbACdMoR5joM4DeNFVB7lipJmDc3r6AjlL/PHHMUYmAD+1HNs+qKAi8Jzt63WNuSsxhSFxnpDUCGTvSZz959NdUc1n/jgswadbaxCHWtl8i8xiJ6fomTHtdz9DHE4zDXJAm5AuTGwhyLGOYKEBjGHX7BEot5UWdWue/jPfzqxRRBRUQX+Dd8SZE+a1bEKfYVDzYou4aXebkXmMUowgdFhqEhXBqRZjYrvy851VJh+fE49fxpGz0n5Me7NKwH2serT5+qBXWMfLJ1pCGylC6HkFQPyaJlJpU18Q2elPYXOi8AAAA==)" class="lq cut" src="img/raat-cut-back.webp" srcset="img/raat-cut-back-s.webp 353w, img/raat-cut-back.webp 612w" sizes="(max-width:760px) 35vw, 14.5vw" width="612" height="1388" alt="Model from behind, hand at the face, corset laced with gold cord" loading="lazy" decoding="async"></a>
+    <a class="p" href="img/raat-cut-swirl.webp" data-view="palace" data-caption="Raat Rani" style="--x:1.500;--y:62;--w:36;--mx:0;--my:366;--mw:76;--r:-2deg;--mr:-2deg;--f:7;z-index:7" data-scene="pass" data-in="up"><img style="--lq:url(data:image/webp;base64,UklGRuwBAABXRUJQVlA4WAoAAAAQAAAAFAAAIwAAQUxQSKwAAAARX6CgbRs2VAz7fxEReBcluWQrwLFt7dhzfyMsjd5DUJf0to3eqT0MVb9xhvc+z7syhIj+T4AkvazLb5F0xiDv7MK48wV/CasEFK0asGG1gAuLiN7g1VAbuLAaQPEf6kBHTDGmYDWA8ZhFqwnkrBZQsNrAkjEL8Gd8BWSDijEYNI07SWPYSenWKUgl50JqOKTG8AvPMZWIVMvbUMO5S2pmoQWcLCckqffgu08hVlA4IBoBAACwBgCdASoVACQAPt1kpU2opaMiKqwBEBuJbAC7KII69tZjT2MAbJYksY7OoMgSGPZCkufWGA8N+OBBdCtYYAD+jRPgRtujAyCR6apWRXMjeKIqWQaTH9CcA/LMh/w3tpDePfIqL+eQnTx/aEWpPTgDNAI4k0NvqkxTt5YyZQYqACfEZn1wkxO+Mv8nvE1f01OSg0VpuUpoCJVRjitRfIJYVaapoCe1360FJYerRe75U/oZmqDq0YMZvwDYBLZ54dA7swlNBbhE/0UynQchr7FXQkNVnzia8LV2zVPZxCNo/qnqi5z78PTxS1AqXnES8ZUVXx3zyPYaGZFnSok0JoJQUMRC2Df8/v8yA/tIZAP1Ui9ipZ+NXRkAAAA=)" class="lq cut" src="img/raat-cut-swirl.webp" srcset="img/raat-cut-swirl-s.webp 474w, img/raat-cut-swirl.webp 829w" sizes="(max-width:760px) 76vw, 36vw" width="829" height="1398" alt="Model in the finished outfit, the gold skirt swirling" loading="lazy" decoding="async"></a>
+  </div></div>
+</section>
+<svg class="defs" aria-hidden="true"><g id="win"><path class="w1" vector-effect="non-scaling-stroke" transform="translate(-37 -44) scale(1.148 1.063)" d="M250 0C258 30 288 64 340 94C412 134 500 158 500 262V700H0V262C0 158 88 134 160 94C212 64 242 30 250 0Z"/><path class="w2" vector-effect="non-scaling-stroke" transform="translate(-18 -22) scale(1.072 1.032)" d="M500 700V262C500 158 412 134 340 94C288 64 258 30 250 0C242 30 212 64 160 94C88 134 0 158 0 262V700"/></g></svg>
+
+<section class="field on-winery burn zig" data-scene="pass" aria-labelledby="h-burn">
+  <h2 class="sr" id="h-burn">Colours and cloth</h2>
+  <ul class="matches" aria-label="Colour board">
+    <li style="--c:#4a1d7a;--k:0;--h:.9;--r:-2deg"><svg class="flare" viewBox="-20 -50 40 56" aria-hidden="true"><use href="#fire"/></svg><span class="head"></span><span class="stick">Kir Royale</span></li>
+    <li style="--c:#b8975a;--k:1;--h:1.04;--r:1.400deg"><svg class="flare" viewBox="-20 -50 40 56" aria-hidden="true"><use href="#fire"/></svg><span class="head"></span><span class="stick">Golden Egg</span></li>
+    <li style="--c:#7c2430;--k:2;--h:.94;--r:-1.200deg"><svg class="flare" viewBox="-20 -50 40 56" aria-hidden="true"><use href="#fire"/></svg><span class="head"></span><span class="stick">Winery</span></li>
+  </ul>
+  <div class="care burn__care" data-in style="--r:4deg"><h3>Raat Rani</h3><p><b>Corset</b><br>upcycled Banarasi saree</p><p><b>Skirt</b><br>antique gold brocade, asymmetrical fish cut</p></div>
+</section>
+
+<section class="field on-peach nextbox zig" data-scene="pass" aria-labelledby="h-next">
+  <h2 id="h-next">Next box</h2>
+  <div class="nextbox__lot">
+    <a class="box box--open aura" href="aura-harvest.html" aria-label="Open Aura Harvest">
+      <span class="tray" aria-hidden="true"><i style="--c:#fb90a2"></i><i style="--c:#f1a888"></i><i style="--c:#b1103c"></i><i style="--c:#b76ca4"></i><i style="--c:#b1af58"></i><i style="--c:#f56fa0"></i></span>
+      <span class="sleeve"><span class="label" style="view-transition-name:aura">
+        <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n3"/><g transform="translate(84 -2)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>A</i><i>U</i><i>R</i><i>A</i></span>
+        <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRowBAABXRUJQVlA4WAoAAAAQAAAAEQAAIwAAQUxQSKwAAAARX6CgbRs2VAj7fxERoJ9Y87dRQLFta3lzwqASF/mrMnnuDOq5mj3brg6Bq6OYzvC+93cMEf2fAODyrUg4sRHN3Q4yPQ4O9Cp41ePgT7eDgR4HQ+0WkrFaSWZqE2jN1avEtAZZ3lZQhYOkW4QLx7oEHC6MtAJk7bl2AI7U9+RVtQz8JvX/DZIaME1WITN9gPvAGv28cfBRYB5sc2DY4TUq0YtqDKMrJpHFeU4BVlA4ILoAAAAQBQCdASoSACQAPt1oqlCopaOiqrgIARAbiWIAw09f9kAAZXESjtPPGtekVKJW7csAAP6eyeCcI3y0BfFFpKYo2Jl7a7n0N3ChWdnBe9uqjuNYLFiJyUIb5eVnn8pkSPEwQH4icRSXzCJlXu6r/HirFAAv0hUKVJUptZbzSzT/LebgXG9hVyn//5tplEGoE/vErqLcTVjRuFvnJdSBK65TusHG5gEqzTMerACc5n60yNkYkkdXoxOAAAA=)" class="lq fig fig--print" src="img/aura-print.webp" srcset="img/aura-print-s.webp 400w, img/aura-print-m.webp 600w, img/aura-print.webp 748w" sizes="(max-width:760px) 28vw, 19vw" width="748" height="1500" loading="lazy" decoding="async" alt=""><img style="--lq:url(data:image/webp;base64,UklGRrIBAABXRUJQVlA4WAoAAAAQAAAAEQAAIwAAQUxQSLEAAAARX6CgbRs2VAjdvxER4Hdm7vQZoNi2tbw5YVCJ++WvwuRTnEE1t5qHEFuuZ0YVhju89/45RPR/AoCD8zjuVDlvoa4TSlvOmnTonElbzqvUdYbSpjOS/mNmIill5pLyQGEh6RBANgNhVMdJw5r5j8O+vqQAWC+NpRRQKC6kAGBD0qXpSVICuDNZ4CVqaDLAzNQhlD2EM0dp+lET5z7GwqnTkRvQ8xL0vQwj75Cpp/g8IgYAVlA4INoAAACQBQCdASoSACQAPt1oqk+opiOiKqgBEBuJbADBCzhqAwQD1xwDlZdj+UR77hygzZQFowcTAAD+nsngq0dg6CY/GUbCTU09qQnu3CXDIUI7qsaTBaPn2QzRh8aei+ZvCeBQRE6SyVZ/CSDgxubplIoi2aHLn0v/auOCR3a6y4O/t0s51OjBCIpczHMtFRP74nUUkEcOoz//9U6xN6foGLY+4QCEHPIywNM99cDfgGjU0kiV+aRQ/gAg9x9JzCBRzBCnBT/IcTCcomrSNj0O0iwbaDm9pFg0dygAAA==)" class="lq fig fig--colour" src="img/aura-colour.webp" srcset="img/aura-colour-s.webp 400w, img/aura-colour-m.webp 600w, img/aura-colour.webp 748w" sizes="(max-width:760px) 28vw, 19vw" width="748" height="1500" loading="lazy" decoding="async" alt="Smiling model in a peach and pink draped skirt and blouse with beaded lines"></span>
+        <span class="stack" aria-hidden="true"><i>H</i><i>A</i><i>R</i><i>V</i><i>E</i><i>S</i><i>T</i></span>
+      </span></span>
+      <span class="woven">Aura Harvest</span>
+    </a>
+  </div>
+</section>
+
+</main>
+<footer class="field on-plum contact" id="contact">
+  <div class="contact__card">
+    <span class="frame"></span>
+    <svg class="orn" viewBox="0 0 240 240" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="orn orn--r" viewBox="0 0 240 240" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 class="banner" data-in><span>Let’s connect</span></h2>
+    <div class="contact__mail">
+      <a class="link" href="mailto:foranushkag@gmail.com">foranushkag@gmail.com</a>
+    </div>
+    <div class="contact__links">
+      <a class="link" href="mailto:anushka.gupta2@nift.ac.in">anushka.gupta2@nift.ac.in</a>
+      <a class="link" href="https://www.behance.net/anushkagupta153">Behance</a>
+      <a class="link" href="https://www.linkedin.com/in/anushkaguptadesign/">LinkedIn</a>
+      <button class="ribbon" type="button" data-copy="foranushkag@gmail.com" style="--rb:var(--marigold);--rt:var(--aubergine)">Copy email</button>
+    </div>
+    <img style="--lq:url(data:image/webp;base64,UklGRtYBAABXRUJQVlA4WAoAAAAQAAAAEgAAIwAAQUxQSLAAAAARX6CgbRs2VgxnV1tEBC7c3PksAW5t26qV9d0/xE5OCZ4yaMIyJ/857jTgkbvcXd4+99cQ0f8JALhaI/uvcjQv1aJzqRF9Sa1gMElTwYSkXrAkSRU7t2G7tkV7s6M+ZNdBCTgPisC8HeE2ZBNWsXmr2lIf51axLysBE8nKwK18EiZS8FjgW3GDv0yPnYyq/GTqLP0HRwVYCkoAq0laJ/zVQiH6VpX4V41M0nBm96EOAFZQOCAAAQAAMAYAnQEqEwAkAD7dZqVPKKWjIiqqARAbiWgAzflAFYB7hB5CHVVq3g9Ruj/3lUz9C7/IAtFXKtfuAAD8XXUcD1gfakjwcAyA0498rb1H7TlAEG65f2i/eTSm3tv4RzSn8JqsM7X9lpgxHmdSVeTrGseYd71fkTSb3himpFLx9eX//9Mdvevam2ZmplZLID593S2iFx1jIS9hRzVTgqz/4ogxjMUVqQcZd+Or7acURTpniXNoQgh5AYu3iYu5jne29mSsCJwd4H3tGvz5FwXiQiltGVrsYPubH1clemP2CxK1U+ifoAStA79qGrmX2APnGdDq19mBEnz/qkJAAAAAAA==)" class="lq contact__walk contact__walk--l" data-in="left" src="img/cut-petal.webp" srcset="img/cut-petal-s.webp 420w, img/cut-petal.webp 720w" sizes="(max-width:760px) 118px, min(17vw, 250px)" width="720" height="1392" alt="" loading="lazy">
+    <img style="--lq:url(data:image/webp;base64,UklGRrQBAABXRUJQVlA4WAoAAAAQAAAAEAAAIwAAQUxQSKEAAAARX6AgbQMWTsRfRASSeq7OAYq1bcuiG5dk0bsnMl2ne/fulUMad1kDDu/y3uefNUT0fwKAo3EYubCU2lhNrW1XrWwilmafrm1mFgG6LhGUBHZcCrhwaeDPFYCp6wEzdwws3ARYuk9g5ewfIVgEzQWwFGHYiBhtkwnuVJqpKrBWvaBLqmvxCSthIbYqkjEdbwckMluV4l4lqT67PJB5H3dyAABWUDgg7AAAANAGAJ0BKhEAJAA+3WKoUCilI6KquAoBEBuJZAC/a9lBf8gxQAQSq3Hq/gOXuA7mmiEokLQtoez5XacxZ87W4AD+ry652zypqWPvATdjU6PfKtO+ili2dHFykQIa17lbExfrMnguuP9MYp5ZIpeVcc+pkSYLO7xNV/0J3ePMi38xGkv8YCRc/vq43c9Y5kGlrWsIbn/puDtgSLmwslhiyLLDdq5Txa0IDCUuXKhTpVM3eiamEB/o8E7S8Fp/1yHT7KMWE4X8Fpe/EEDfeyQmVcCG2AcTjjO6+NBhnZ0h9BqrqX8rQBX8S4hQggAA)" class="lq contact__walk" data-in="right" src="img/cut-aura-back.webp" width="355" height="746" alt="" loading="lazy">
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -13,4 +13,4 @@ It is plain HTML, CSS and JavaScript. There is nothing to install: open `index.h
 
 The site respects the "reduce motion" setting of phones and computers.
 
-Garments, prints, embroidery, sketches and illustrations are by Anushka Gupta. The Carnival Heart cover is an AI generated photoshoot. Fonts are Rozha One and Anek Latin, both under the SIL Open Font License.
+Garments, prints, embroidery, sketches and illustrations are by Anushka Gupta. The pictures of a model wearing the Carnival Heart top are an AI generated photoshoot. Fonts are Rozha One and Anek Latin, both under the SIL Open Font License.

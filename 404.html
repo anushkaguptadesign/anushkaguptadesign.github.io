@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
 <script>
 document.documentElement.classList.add('js');
-/* a soft preview leaves as soon as the real picture can be drawn */
+/* a soft preview leaves as soon as the real picture can be drawn; measured inside a frame, once the styles are there */
+let soft = [];
 document.addEventListener('load', (e) => {
-  const i = e.target, off = () => i.classList.remove('lq');
-  if (!i.classList?.contains('lq')) return;
-  Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight ? i.decode().then(off, off) : off();
+  if (!e.target.classList?.contains('lq') || soft.push(e.target) > 1) return;
+  requestAnimationFrame(() => {
+    const near = soft.map((i) => Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight);
+    soft.forEach((i, n) => { const off = () => i.classList.remove('lq'); near[n] ? i.decode().then(off, off) : off(); });
+    soft = [];
+  });
 }, true);
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>

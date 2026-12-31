@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
 <script>
 document.documentElement.classList.add('js');
-/* a soft preview leaves as soon as the real picture can be drawn */
+/* a soft preview leaves as soon as the real picture can be drawn; measured inside a frame, once the styles are there */
+let soft = [];
 document.addEventListener('load', (e) => {
-  const i = e.target, off = () => i.classList.remove('lq');
-  if (!i.classList?.contains('lq')) return;
-  Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight ? i.decode().then(off, off) : off();
+  if (!e.target.classList?.contains('lq') || soft.push(e.target) > 1) return;
+  requestAnimationFrame(() => {
+    const near = soft.map((i) => Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight);
+    soft.forEach((i, n) => { const off = () => i.classList.remove('lq'); near[n] ? i.decode().then(off, off) : off(); });
+    soft = [];
+  });
 }, true);
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
@@ -205,14 +210,14 @@ document.addEventListener('load', (e) => {
 <section class="field on-peach nextbox zig" data-scene="pass" aria-labelledby="h-next">
   <h2 id="h-next">Next box</h2>
   <div class="nextbox__lot">
-    <a class="box box--open petal" href="petal-mist.html" aria-label="Open Petal Mist">
-      <span class="tray" aria-hidden="true"><i style="--c:#602249"></i><i style="--c:#d99938"></i><i style="--c:#c62068"></i><i style="--c:#c6aed0"></i><i style="--c:#dfc7d5"></i><i style="--c:#8d485a"></i></span>
-      <span class="sleeve"><span class="label" style="view-transition-name:petal">
-        <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n1"/><g transform="translate(46 2)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>P</i><i>E</i><i>T</i><i>A</i><i>L</i></span>
-        <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAFAAAIwAAQUxQSLcAAAARX6CobSM2VgR99faIiIByvmk1MkCxbWt5c8Kg/pURJGUmy54tt549V+EQGOSvwnCH972XMUT0fwKA8tMo7r+UdnrSpDUn6c06kaSkcRVkjYeg0M+k8ROs93OaCB6DeDDhSbvAr6UsNJwCUc8psiM3z4+Xoemlol7sJK7UtWKqct/48a4p99Q19mGh1DEWgTmZReDPygAdKwGRzGtgzVoHHqw3oGa9Ay0rBtqWUuzITVPzErScawAAVlA4IOYAAADQBQCdASoVACQAPt1ipU6opaMiKqoBEBuJTQ4KklrUEbJEcyG/EcQUCbuygtOXiQSfrBP1JaeAAP7LZvQuRr+FYlQvX4nqqP+t4U1IevmzheZIJxNw5z+VtmJEFXXH3UIX5kzx2eumi695QG5pWf0/apbcMOXiMd5befU64KgaBH8sbVpg2tZ8MYX9lJQm9SauUYdiqmjD/Pnd24vGkQvDzNudA2gK9Z1PnwbsWNbKSeMnr994Vix8i7rzPZcaSd4kpa0MIw1I6jDn3oi71/rP8c8/936QENjupnhLXhT1F4MAuoYAAA==)" class="lq fig fig--print" src="img/petal-print.webp" srcset="img/petal-print-s.webp 480w, img/petal-print-m.webp 600w, img/petal-print.webp 875w" sizes="(max-width:760px) 31vw, 22vw" width="875" height="1500" loading="lazy" alt=""><img style="--lq:url(data:image/webp;base64,UklGRvYBAABXRUJQVlA4WAoAAAAQAAAAFAAAIwAAQUxQSLcAAAARX6CgbRs2VApnfxER6HnyfvsCUGvbVu2sz6De74AxHJsm4tly4jkKVTSDfOoz7PLuOb+GiP5PABA9tnD/pbQzl5asdUmv1qEkJY3LIGvcB4VFloyfYGeRq0TwEMS1BPAWSEfAr6UsjJwC0dwpcii3wI+XZeSlonnsJC41s2J6cl/58a4ozzUzTmCzNDW2gLLMIvBnZYGplYBI5hWwbe0A99Yr0LfegbEVAxNLKQ7lpul5CcbOFQAAVlA4IBgBAACwBQCdASoVACQAPt1oqU+opiOiKrgKARAbiWwAtRsYAx/XM5E5e+wPfACP8qTKb7B2JIjsswAA/rn6dpC8Rudlwun7AJg0MFKUoZozMZTjtonjlKh7+EmLvJRzqF/KGUxGnCZ6PVQ0bcGPpqXAGd7axHnxDHfyWtHyBgPh+vt9gXs7Rh0wD3TxcrkY66Wfpc4AFDbI7WC+GKXddZk3cD0UZp+Ig/n+MAG37TLD/JyEKw+C3gtKu7B+GXrKWiFSMdLqjYxSTtQ5AEdpAZIQoLKd3jHhLNXyAYxIDuNDa1cZME57C4uo/yC3+bxDz4u+dhGmnF5J+XMInTZnd8RxBQF0T0SMfu/rM9lM2q5HIufDM8ZnPjXasmAA)" class="lq fig fig--colour" src="img/petal-colour.webp" srcset="img/petal-colour-s.webp 480w, img/petal-colour-m.webp 600w, img/petal-colour.webp 875w" sizes="(max-width:760px) 31vw, 22vw" width="875" height="1500" loading="lazy" alt="Model in a purple satin corset wrapped in pink mesh"></span>
-        <span class="stack" aria-hidden="true"><i>M</i><i>I</i><i>S</i><i>T</i></span>
+    <a class="box box--open carnival" href="carnival-heart.html" aria-label="Open Carnival Heart">
+      <span class="tray" aria-hidden="true"><i style="--c:#ec008c"></i><i style="--c:#ffe01b"></i><i style="--c:#008ccf"></i><i style="--c:#dd4124"></i></span>
+      <span class="sleeve"><span class="label" style="view-transition-name:carnival">
+        <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n4"/><g transform="translate(84 0)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>C</i><i>A</i><i>R</i><i>N</i><i>I</i><i>V</i><i>A</i><i>L</i></span>
+        <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSJkAAAARX6CgbRs2VArdvxERKM033bkknAgApCiDQ7uE2xPoTnNpVLo3t+yQ7we42zxvdhZ5QUT/JwAAlGZRA8IVYlr0ROwK/Ii40REFEdFISkRPRkRHCkRP4p8YSUNiSQwSZjIiJrIiVgAIPMgmAfBEsSGGrKXBuZZc8Mil/+Ut8ZR4pM/Mu3xlsHvnJg9OfTKvzYtZb97MWEKVUQEAVlA4IAQBAADQBQCdASoUACQAPt1mpE4opiMiKrgN+RAbiWQAuzNkA2vRnOa8f1frhahfdoA2B6KhB4cqLKgAAP7r5e5S8HQNKzmpqDySDH/8Nr3b+rhqxDd2F7SiUuQwmjB+YZ03wY0R9+3/NxtXMsq54S98D3//+Dvtxq5VseubPLT+J39/85N9+b5R6x4vv1D/jAt/wBc+cVW/YKxyt1TYJJm5VUdrsECQnnHi/JbgJJeIlFPvJeAhiYqDK0JuRZu7BxHzBJHXoK1/36lGXAh8zcOI+KvArJ5uKBZF6Z3GlA7bWzdfvnWfxosVp3/iVsvVI9cv85LgFpKVLNGS2b/+LWyK0XBdxcI8AA==)" class="lq fig fig--print" src="img/carnival-print.webp" srcset="img/carnival-print-s.webp 400w, img/carnival-print.webp 648w" sizes="(max-width:760px) 31vw, 22vw" width="648" height="1150" loading="lazy" alt=""><img style="--lq:url(data:image/webp;base64,UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAEwAAIwAAQUxQSKUAAAARX6CgjSQ1dQqY7yEiAuw33q7pVUC1rWlZNjg0T96d7Mm1e3LNTncy/FLdfS5vvnkXlxDR/wkAAH0zIQPJI2JI6hexJ+H6R3yQE/0/IqpICRFRQcYCcaIkAYEgUZGGwErgQDRkTNRkRSwA4PomDymAH5RWxZHVjTnrgXPfctnXi9xe4E/gJ/vKfGffmL/yB4PTL279w/yffpm7hz/mXmDy8M+sRU4AVlA4IPgAAABwBgCdASoUACQAPt1epk2opSOiKqwBEBuJZgCxH0X+Q0lQ2XOXq8NfTbrFj3KLFfbN9zAKTVI6Vey07IAA/sv7byj7c3D6+K1XYJZMcGhwUcJ7YQijFL2g0MMrrYJy3scvrNMa3JM/ct7lxJgRniq7ZKtZpUD2i0vaCf//1HngOMoXfgEQNhl+ObZCbs4g24gl3b48DSeog4NdsS7b8XWV2EviWCn5tF4ArFOFFzX4SadYqqFD8zBTWcy1HcMOXpA+IARxZS18G2dn1pHHDlwB2tohZ6IQCCPOeb2WFRKoBguDFDIS9aRhVQITktMDcxMwR/xJXIAAAA==)" class="lq fig fig--colour" src="img/carnival-colour.webp" srcset="img/carnival-colour-s.webp 400w, img/carnival-colour.webp 648w" sizes="(max-width:760px) 31vw, 22vw" width="648" height="1150" loading="lazy" alt="Smiling model in a white halter top with a self-woven checked waist, beads and pink pom-poms"></span>
+        <span class="stack" aria-hidden="true"><i>H</i><i>E</i><i>A</i><i>R</i><i>T</i></span>
       </span></span>
-      <span class="woven">Petal Mist</span>
+      <span class="woven">Carnival Heart</span>
     </a>
   </div>
 </section>

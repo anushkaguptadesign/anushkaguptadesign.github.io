@@ -250,6 +250,8 @@
 .nextbox h2 { width: 2.4em; font-size: clamp(4rem, 11 * var(--vw), 11rem); line-height: .84; }
 .nextbox h2 { transform: translateX(calc((1 - clamp(0, var(--p, 1) * 2.6 - .2, 1)) * -40vw)); }
 .nextbox__lot { rotate: 2deg; transform: translateX(calc((1 - clamp(0, var(--p, 1) * 2.6 - .2, 1)) * 50vw)); }
-.nextbox__lot .petal { --fh: 108%; }
+.nextbox__lot .carnival { --fh: 104%; }
+.nextbox__lot .carnival .label { --fs: min(9.6cqh, 8cqw); }
+.nextbox__lot .carnival .window ~ .stack { font-size: calc(1.6 * var(--fs)); }
 .nextbox__lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8 * var(--vw), 1.6rem); padding-inline: 1.3em; }
 @media (max-width: 760px) { .harvest .nextbox { grid-template-columns: minmax(0, 1fr); gap: 30px; } .nextbox h2 { width: auto; font-size: 21vw; } }
