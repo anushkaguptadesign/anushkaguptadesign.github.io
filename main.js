@@ -66,7 +66,11 @@
       if (text === s.last) return;
       s.last = text;
       if (s.track) s.track.style.transform = `translateX(${(-s.now * s.el.len).toFixed(1)}px)`;
-      else if (s.pieces) s.pieces.forEach((d) => { d.p.style.transform = `translateY(calc(${((0.5 - s.now) * d.f).toFixed(3)} * var(--u)))`; });
+      else if (s.pieces) {
+        const top = r.top + scrollY;
+        const rest = top < vh ? clamp((vh - top) / (vh + r.height)) : 0.5;   // a scene on the first screen starts exactly in place
+        s.pieces.forEach((d) => { d.p.style.transform = `translateY(calc(${((rest - s.now) * d.f).toFixed(3)} * var(--u)))`; });
+      }
       else s.el.style.setProperty('--p', text);
     });
     tape += (scrollY - tape) * ease;

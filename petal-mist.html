@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Rozha+One&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="petal.css">
 <title>Petal Mist, Anushka Gupta</title>
@@ -104,11 +102,25 @@
   <svg class="orn orn--r" viewBox="0 0 240 240" aria-hidden="true"><use href="#sprig"/></svg>
   <h1 class="sr" id="h-pm">Petal Mist</h1>
   <span class="stack" aria-hidden="true"><i>P</i><i>E</i><i>T</i><i>A</i><i>L</i></span>
-  <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img class="fig fig--print" src="img/petal-print.webp" width="875" height="1500" alt=""><img class="fig fig--colour" src="img/petal-colour.webp" width="875" height="1500" alt="Model with closed eyes in a purple satin corset wrapped in pink mesh"></span>
+  <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img class="fig fig--print" src="img/petal-print.webp" fetchpriority="high" srcset="img/petal-print-s.webp 480w, img/petal-print-m.webp 600w, img/petal-print.webp 875w" sizes="(max-width:760px) 46vw, (max-aspect-ratio:1/1) 47vw, 43vh" width="875" height="1500" alt=""><img class="fig fig--colour" src="img/petal-colour.webp" fetchpriority="high" srcset="img/petal-colour-s.webp 480w, img/petal-colour-m.webp 600w, img/petal-colour.webp 875w" sizes="(max-width:760px) 46vw, (max-aspect-ratio:1/1) 47vw, 43vh" width="875" height="1500" alt="Model with closed eyes in a purple satin corset wrapped in pink mesh"></span>
   <span class="stack" aria-hidden="true"><i>M</i><i>I</i><i>S</i><i>T</i></span>
   <svg class="orchid hero__o" style="--c1:var(--rose);--c2:var(--golden);--c3:var(--peacock);--c4:var(--caspia)" viewBox="-112 -112 224 224" aria-hidden="true"><use href="#bloom"/></svg>
   <svg class="orchid hero__o hero__o--r" style="--c1:var(--lilac);--c2:var(--peacock);--c3:var(--golden);--c4:var(--caspia)" viewBox="-112 -112 224 224" aria-hidden="true"><use href="#bloom"/></svg>
 </section>
+<script>
+/* First screen: a picture that is still on its way makes its entrance when it gets here, not before. */
+{
+  const start = performance.now();
+  for (const pic of document.querySelectorAll('.cover img, .hero img')) {
+    if (pic.complete) continue;
+    const wait = parseFloat(getComputedStyle(pic).animationDelay) * 1000 || 0;
+    const enter = () => { pic.style.animationDelay = `${Math.max(0, wait - performance.now() + start)}ms`; pic.classList.remove('late'); };
+    pic.classList.add('late');
+    pic.addEventListener('load', enter, { once: true });
+    pic.addEventListener('error', enter, { once: true });
+  }
+}
+</script>
 
 <!-- 2. one line, one orchid, six matches -->
 <section class="field on-caspia zig line" data-scene="pass" aria-label="The idea">
@@ -260,17 +272,17 @@
 <section class="field on-orchid upnext" data-scene="pass" data-quiet aria-labelledby="h-next">
   <div class="board"><div class="sheet" style="--bh:56;--mbh:126">
     <h2 id="h-next">Next box</h2>
-    <img class="p cut" src="img/patch-grape.webp" width="764" height="532" alt="" loading="lazy" decoding="async" style="--x:76;--y:1;--w:19;--mx:-6;--my:73;--mw:36;--r:9deg;--f:26;z-index:5" data-in>
-    <img class="p cut" src="img/patch-dragon.webp" width="686" height="699" alt="" loading="lazy" decoding="async" style="--x:8;--y:18;--w:12;--mx:12;--my:97;--mw:24;--r:-12deg;--f:34;z-index:5" data-in>
-    <img class="p cut" src="img/patch-avocado.webp" width="417" height="720" alt="" loading="lazy" decoding="async" style="--x:88.5;--y:26;--w:7.4;--mx:82;--my:80;--mw:15;--r:12deg;--f:48;z-index:5" data-in>
-    <img class="p cut" src="img/patch-peach.webp" width="417" height="719" alt="" loading="lazy" decoding="async" style="--x:9;--y:40;--w:8;--mx:38;--my:92;--mw:15;--r:-16deg;--f:14;z-index:5" data-in>
-    <img class="p cut" src="img/patch-cherry.webp" width="686" height="700" alt="" loading="lazy" decoding="async" style="--x:81;--y:42;--w:13;--mx:56;--my:88;--mw:25;--r:8deg;--f:20;z-index:5" data-in>
+    <img class="p cut" src="img/patch-grape.webp" srcset="img/patch-grape-s.webp 410w, img/patch-grape.webp 764w" sizes="(max-width:760px) 36vw, 19vw" width="764" height="532" alt="" loading="lazy" decoding="async" style="--x:76;--y:1;--w:19;--mx:-6;--my:73;--mw:36;--r:9deg;--f:26;z-index:5" data-in>
+    <img class="p cut" src="img/patch-dragon.webp" srcset="img/patch-dragon-s.webp 270w, img/patch-dragon.webp 686w" sizes="(max-width:760px) 24vw, 12vw" width="686" height="699" alt="" loading="lazy" decoding="async" style="--x:8;--y:18;--w:12;--mx:12;--my:97;--mw:24;--r:-12deg;--f:34;z-index:5" data-in>
+    <img class="p cut" src="img/patch-avocado.webp" srcset="img/patch-avocado-s.webp 150w, img/patch-avocado.webp 417w" sizes="(max-width:760px) 15vw, 7.4vw" width="417" height="720" alt="" loading="lazy" decoding="async" style="--x:88.5;--y:26;--w:7.4;--mx:82;--my:80;--mw:15;--r:12deg;--f:48;z-index:5" data-in>
+    <img class="p cut" src="img/patch-peach.webp" srcset="img/patch-peach-s.webp 160w, img/patch-peach.webp 417w" sizes="(max-width:760px) 15vw, 8vw" width="417" height="719" alt="" loading="lazy" decoding="async" style="--x:9;--y:40;--w:8;--mx:38;--my:92;--mw:15;--r:-16deg;--f:14;z-index:5" data-in>
+    <img class="p cut" src="img/patch-cherry.webp" srcset="img/patch-cherry-s.webp 290w, img/patch-cherry.webp 686w" sizes="(max-width:760px) 25vw, 13vw" width="686" height="700" alt="" loading="lazy" decoding="async" style="--x:81;--y:42;--w:13;--mx:56;--my:88;--mw:25;--r:8deg;--f:20;z-index:5" data-in>
     <div class="p next__lot" data-scene="pass" style="--x:17.5;--y:11.5;--w:65;--r:-1.5deg;--mx:3;--my:23;--mw:92;--mr:-1.5deg">
       <a class="box box--open aura" href="aura-harvest.html" aria-label="Open Aura Harvest">
         <span class="tray" aria-hidden="true"><i style="--c:#fb90a2"></i><i style="--c:#f1a888"></i><i style="--c:#b1103c"></i><i style="--c:#b76ca4"></i><i style="--c:#b1af58"></i><i style="--c:#f56fa0"></i></span>
         <span class="sleeve"><span class="label" style="view-transition-name:aura">
           <span class="frame"></span><svg class="numeral" viewBox="-16 -56 118 240" aria-hidden="true"><use href="#n3"/><g transform="translate(84 -2)"><g class="flame"><g><use href="#fire"/></g></g></g></svg><span class="stack" aria-hidden="true"><i>A</i><i>U</i><i>R</i><i>A</i></span>
-          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img class="fig fig--print" src="img/aura-print.webp" width="748" height="1500" loading="lazy" alt=""><img class="fig fig--colour" src="img/aura-colour.webp" width="748" height="1500" loading="lazy" alt="Smiling model in a peach and pink draped skirt and blouse with beaded lines"></span>
+          <span class="window"><span class="arch"><svg viewBox="0 0 500 262" aria-hidden="true"><use href="#ogee"/></svg></span><img class="fig fig--print" src="img/aura-print.webp" srcset="img/aura-print-s.webp 400w, img/aura-print-m.webp 600w, img/aura-print.webp 748w" sizes="(max-width:760px) 35vw, 25vw" width="748" height="1500" loading="lazy" alt=""><img class="fig fig--colour" src="img/aura-colour.webp" srcset="img/aura-colour-s.webp 400w, img/aura-colour-m.webp 600w, img/aura-colour.webp 748w" sizes="(max-width:760px) 35vw, 25vw" width="748" height="1500" loading="lazy" alt="Smiling model in a peach and pink draped skirt and blouse with beaded lines"></span>
           <span class="stack" aria-hidden="true"><i>H</i><i>A</i><i>R</i><i>V</i><i>E</i><i>S</i><i>T</i></span>
         </span></span>
       </a>
@@ -294,7 +306,7 @@
       <a class="link" href="https://www.linkedin.com/in/anushka-gupta-996776293/">LinkedIn</a>
       <button class="ribbon" type="button" data-copy="foranushkag@gmail.com" style="--rb:var(--marigold);--rt:var(--aubergine)">Copy email</button>
     </div>
-    <img class="contact__walk contact__walk--l" data-in="left" src="img/cut-petal.webp" width="720" height="1392" alt="" loading="lazy">
+    <img class="contact__walk contact__walk--l" data-in="left" src="img/cut-petal.webp" srcset="img/cut-petal-s.webp 420w, img/cut-petal.webp 720w" sizes="(max-width:760px) 118px, min(17vw, 250px)" width="720" height="1392" alt="" loading="lazy">
     <img class="contact__walk" data-in="right" src="img/cut-aura-back.webp" width="355" height="746" alt="" loading="lazy">
   </div>
 </footer>

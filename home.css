@@ -11,10 +11,13 @@
 .cover__sheet { --u: min(1cqw, 1.8cqh); position: absolute; z-index: 3; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(54 * var(--u)); translate: -50% -50%; }
 .cover .woven { position: absolute; z-index: 8; left: 50%; top: calc(45.2 * var(--u)); translate: -50% 0; width: max-content; font-size: calc(1.75 * var(--u)); }
 .cover .letter { z-index: 4; }
+/* the name, traced on the table: it shows at once, and the cloth letters drop onto it as they arrive */
+.tracing { position: absolute; z-index: 3; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: var(--r); overflow: visible; pointer-events: none; }
+.tracing path { fill: rgb(255 247 230 / .45); fill-rule: evenodd; stroke: var(--aubergine); stroke-width: 1.5px; stroke-dasharray: 7 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {   /* phones, and tablets held upright */
   .cover { height: auto; container-type: inline-size; }
   .cover__sheet { --u: min(1cqw, calc((100svh - var(--bar-h)) / 168)); position: relative; top: 0; translate: -50% 0; height: calc(168 * var(--u)); }
-  .cover .p { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
+  .cover .p, .tracing { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
   .cover .woven { top: calc(54 * var(--u)); font-size: calc(4.3 * var(--u)); }
 }
 @media (max-width: 760px) { .cover__sheet { --u: 1cqw; } }
