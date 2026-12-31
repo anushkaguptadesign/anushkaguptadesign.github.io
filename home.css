@@ -8,7 +8,7 @@
 }
 .cover::before, .cover::after { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: clamp(30px, 6.4vw, 100px); background: url(img/halftone.webp) 0 0 / 100% auto repeat-y; opacity: .6; }
 .cover::after { left: auto; right: 0; transform: scaleX(-1); }
-.cover__sheet { --u: min(1cqw, 1.8cqh); position: absolute; z-index: 3; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(54 * var(--u)); translate: -50% -50%; }
+.cover__sheet { --u: min(1cqw, 1.66cqh); position: absolute; z-index: 3; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(54 * var(--u)); translate: -50% -50%; }
 .cover .woven { position: absolute; z-index: 8; left: 50%; top: calc(45.2 * var(--u)); translate: -50% 0; width: max-content; font-size: calc(1.75 * var(--u)); }
 .cover .letter { z-index: 4; }
 /* the name, traced on the table: it shows at once, and the cloth letters drop onto it as they arrive */
@@ -38,7 +38,7 @@
   .js .make { height: 330svh; }
   .js .make__stage { position: sticky; top: var(--bar-h); }
 }
-.make__words { position: absolute; z-index: 1; left: 4.5vw; top: 50%; translate: 0 -50%; font-size: clamp(3.4rem, 12.6vw, 15rem); line-height: .86; color: var(--marigold); }
+.make__words { position: absolute; z-index: 1; left: 4.5vw; top: 50%; translate: 0 -50%; font-size: clamp(3.4rem, 12.6 * var(--vw), 15rem); line-height: .86; color: var(--marigold); }
 .make__words span {
   --fill: clamp(0, calc((var(--p) - var(--a)) / (var(--b) - var(--a))), 1);
   display: block; width: max-content; padding-right: .06em; color: transparent; -webkit-text-stroke: clamp(1px, .13vw, 2px) var(--marigold);
@@ -56,8 +56,8 @@
 .make__photo { z-index: 9; opacity: clamp(0, calc((var(--p) - .78) / .07), 1); filter: drop-shadow(0 18px 18px rgb(0 0 0 / .4)); }
 .make__lines { opacity: calc(1 - .75 * clamp(0, calc((var(--p) - .78) / .07), 1)); }
 .make__ref { position: absolute; z-index: 2; height: auto; }
-.make__ref--flat { width: 11vw; right: 5vw; top: 7%; rotate: 5deg; }
-.make__ref--doll { width: 9.4vw; right: 19.6vw; bottom: 5%; rotate: -6deg; }
+.make__ref--flat { width: calc(11 * var(--vw)); right: 5vw; top: 7%; rotate: 5deg; }
+.make__ref--doll { width: calc(9.4 * var(--vw)); right: 19.6vw; bottom: 5%; rotate: -6deg; }
 .make .ribbon { position: absolute; z-index: 10; right: 5vw; bottom: 8%; --rb: var(--marigold); --rt: var(--aubergine); }
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) { .make__ref--doll { display: none; } }
 @media (max-width: 760px) {
@@ -68,12 +68,12 @@
 }
 
 /* ---------- boxes, sliding past ---------- */
-.run__track { gap: clamp(60px, 7.5vw, 130px); }
-.run__title { position: relative; flex: none; width: clamp(300px, 33vw, 560px); }
-.run__title h2 { font-size: clamp(4rem, 10.5vw, 11rem); line-height: .84; }
+.run__track { gap: clamp(60px, 7.5 * var(--vw), 130px); }
+.run__title { position: relative; flex: none; width: clamp(300px, 33 * var(--vw), 560px); }
+.run__title h2 { font-size: clamp(4rem, 10.5 * var(--vw), 11rem); line-height: .84; }
 .run__title img { position: absolute; filter: var(--drop); }
-.lot { position: relative; flex: none; width: calc(min(73svh, 50vw) * var(--ar)); rotate: var(--r, 0deg); translate: 0 var(--dy, 0); }
-.lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8vw, 1.6rem); padding-inline: 1.3em; white-space: nowrap; }
+.lot { position: relative; flex: none; width: calc(min(66svh, 50vw) * var(--ar)); rotate: var(--r, 0deg); translate: 0 var(--dy, 0); }
+.lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8 * var(--vw), 1.6rem); padding-inline: 1.3em; white-space: nowrap; }
 .lot .woven small { display: block; margin-top: .28em; font-size: .74em; font-weight: 500; }
 .lot:hover .woven { scale: 1.12; }
 .lot__bit { position: absolute; z-index: 6; filter: var(--drop); transform: translateX(calc((.5 - var(--p, .5)) * var(--f, 0) * 1vw)); pointer-events: none; }
@@ -99,9 +99,9 @@
 }
 
 /* ---------- seven looks walk past ---------- */
-.walk { position: relative; overflow: hidden; height: clamp(470px, min(56vw, calc((100svh - var(--bar-h)) * 1.28)), 900px); background: var(--orchid); }   /* never so tall that a look loses its head on a low window */
-.walk__say { position: absolute; left: 0; top: 6%; width: max-content; max-width: none; font: 400 clamp(3.7rem, 12.5vw, 15rem)/.9 var(--display); color: var(--caspia); white-space: nowrap; transform: translateX(calc(42vw - var(--p, .3) * 150vw)); }
-.walk__row { position: absolute; left: 0; bottom: 3%; display: flex; align-items: flex-end; gap: clamp(20px, 3.4vw, 60px); width: max-content; height: 76%; transform: translateX(calc(-46vw + var(--p, .4) * 78vw)); }
+.walk { position: relative; overflow: hidden; height: clamp(470px, min(56 * var(--vw), (100svh - var(--bar-h)) * 1.28), 900px); background: var(--orchid); }   /* never so tall that a look loses its head on a low window */
+.walk__say { position: absolute; left: 0; top: 6%; width: max-content; max-width: none; font: 400 clamp(3.7rem, 12.5 * var(--vw), 15rem)/.9 var(--display); color: var(--caspia); white-space: nowrap; transform: translateX(calc(42vw - var(--p, .3) * 150vw)); }
+.walk__row { position: absolute; left: 0; bottom: 3%; display: flex; align-items: flex-end; gap: clamp(20px, 3.4 * var(--vw), 60px); width: max-content; height: 76%; transform: translateX(calc(-46vw + var(--p, .4) * 78vw)); }
 .walk__row img { height: 100%; width: auto; max-width: none; filter: var(--drop); transform-origin: 50% 100%; rotate: calc(sin(var(--p, 0) * 46rad + var(--k) * 1.6rad) * 3.6deg); translate: 0 calc((1 + sin(var(--p, 0) * 92rad + var(--k) * 3.2rad)) * -.7vw); transition: scale .4s var(--spring); }
 .on .walk__say, .on .walk__row { will-change: transform; }
 .on .walk__row img { will-change: translate, rotate; }
@@ -115,14 +115,14 @@
 @media (hover: hover) { .walk__row img:hover { scale: 1.08; filter: var(--lift); } }
 
 /* ---------- pattern pieces ---------- */
-.lay { padding-inline: 0; padding-block: clamp(40px, 5vw, 80px) clamp(60px, 8vw, 120px); overflow: hidden; }
+.lay { padding-inline: 0; padding-block: clamp(40px, 5 * var(--vw), 80px) clamp(60px, 8 * var(--vw), 120px); overflow: hidden; }
 .lay h2 { position: absolute; left: calc(5 * var(--u)); top: 0; max-width: 6em; font-size: calc(8.4 * var(--u)); }
 .lay ul { display: contents; }
 @media (max-width: 760px) { .lay .bit { display: none; } .lay h2 { left: calc(5 * var(--u)); font-size: calc(15 * var(--u)); } }
 
 /* ---------- me ---------- */
-.me { padding: 0; }
-.me .board { overflow: hidden; }
+.me { padding: 0; overflow-x: clip; }
+.me .board { clip-path: inset(-50vh -50vw 0); }   /* cut off at the bottom only: that is where the drawing stands */
 .me__arch { filter: var(--drop); }
 .me__arch .arch-photo { border: 0; }
 .me__arch::before { content: ""; position: absolute; inset: 1.4% 5% -3.4% -5%; background: var(--plum); clip-path: url(#pp-arch); }
@@ -135,8 +135,16 @@
 .me .care.p { transform-origin: 50% 0; }
 .me .care p { font-size: clamp(1.05rem, calc(1.12 * var(--u)), 1.7rem); }
 .me .care h3 { font-size: clamp(1.5rem, calc(1.9 * var(--u)), 2.8rem); }
-@media (min-width: 761px) and (max-width: 1279px) { .me .sheet { --bh: 78 !important; } .me .care { --x: 60 !important; --w: 37 !important; } .me__doll { --x: 22 !important; --y: 34.6 !important; --w: 30 !important; } }
-@media (min-width: 761px) and (max-width: 860px) { .me .sheet { --bh: 85 !important; } .me__doll { --y: 41.6 !important; } }
+@container (min-width: 980px) {   /* the care label never gets narrower than its words need; the sheet grows with it, and the drawing keeps standing on the edge */
+  .me .sheet { height: max(62 * var(--u), 30 * var(--u) + 392px); }
+  .me .care { width: max(var(--w) * var(--u), 312px); padding-block: 42px 36px; }
+  .me__doll { top: calc(100% - 38.4 * var(--u)); }
+  .me__arch { top: calc(50% - 25 * var(--u)); }
+}
+@media (min-width: 761px) {
+  @container (max-width: 979px) { .me .sheet { --bh: 78 !important; } .me .care { --x: 60 !important; --w: 37 !important; } .me__doll { --x: 22 !important; --y: 34.6 !important; --w: 30 !important; } }
+  @container (max-width: 860px) { .me .sheet { --bh: 85 !important; } .me__doll { --y: 41.6 !important; } }
+}
 @media (max-width: 350px) { .me .sheet { --mbh: 318 !important; } }
 @media (max-width: 760px) {
   .me__say { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
@@ -146,7 +154,7 @@
 
 /* ---------- swing tags ---------- */
 .backstage { --string: #f4e2bd; padding-inline: 0; overflow-x: clip; }
-.backstage h2 { padding-inline: var(--gut); margin-bottom: clamp(26px, 3.6vw, 56px); }
+.backstage h2 { padding-inline: var(--gut); margin-bottom: clamp(26px, 3.6 * var(--vw), 56px); }
 .backstage .tags { padding-inline: var(--gut); }
 .backstage .rail { padding-top: 34px; }
 .backstage .rail::before { top: 22px; }

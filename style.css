@@ -33,11 +33,14 @@
   --text: "Anek Latin", "Segoe UI", system-ui, sans-serif;
   --gut: max(18px, 4.4vw);
   --bar-h: 58px;
+  --vw: 1vw;      /* the unit for big things. On a wide but low window, like most laptops, it shrinks a little (below), so more of each collage is on screen at once */
   --drop: drop-shadow(0 4px 4px rgb(20 10 20 / .3));
   --lift: drop-shadow(0 20px 14px rgb(20 10 20 / .34));
   --spring: cubic-bezier(.3, 1.5, .5, 1);
   --glide: cubic-bezier(.2, .8, .2, 1);
 }
+
+@media (min-width: 761px) { :root { --vw: min(1vw, max(.45vw + .78svh, 7.62px)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
@@ -46,8 +49,8 @@ img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h2 { font: 400 clamp(2.8rem, 1.4rem + 5vw, 6.4rem)/.94 var(--display); letter-spacing: -.012em; text-wrap: balance; color: var(--head, inherit); }
-h3 { font: 400 clamp(1.4rem, 1.15rem + .85vw, 2rem)/1.1 var(--display); color: var(--head, inherit); }
+h2 { font: 400 clamp(2.8rem, 1.4rem + 5 * var(--vw), 6.4rem)/.94 var(--display); letter-spacing: -.012em; text-wrap: balance; color: var(--head, inherit); }
+h3 { font: 400 clamp(1.4rem, 1.15rem + .85 * var(--vw), 2rem)/1.1 var(--display); color: var(--head, inherit); }
 p { max-width: 60ch; text-wrap: pretty; }
 b, strong { font-weight: 650; }
 button { font: inherit; color: inherit; }
@@ -90,10 +93,10 @@ button { font: inherit; color: inherit; }
 /* ---------- colour fields ---------- */
 .field {
   --field: var(--marigold); --on: var(--aubergine); --head: var(--aubergine);
-  position: relative; padding: clamp(56px, 8vw, 130px) var(--gut); background: var(--field); color: var(--on);
+  position: relative; padding: clamp(56px, 8 * var(--vw), 130px) var(--gut); background: var(--field); color: var(--on);
 }
 .wrap { max-width: 1240px; margin-inline: auto; }
-.say { max-width: 17em; font: 400 clamp(1.9rem, 1.1rem + 3.4vw, 4.4rem)/1.04 var(--display); text-wrap: balance; color: var(--head, inherit); }
+.say { max-width: 17em; font: 400 clamp(1.9rem, 1.1rem + 3.4 * var(--vw), 4.4rem)/1.04 var(--display); text-wrap: balance; color: var(--head, inherit); }
 .on-plum { --field: var(--plum); --on: #fff2cf; --head: var(--marigold); --tip: #ff7a45; }
 .on-leaf { --field: var(--leaf); --on: #fff2cf; --head: var(--marigold); --tip: #ff7a45; }
 .on-white { --field: #fff; --on: #2a1030; --head: var(--aubergine); }
@@ -116,7 +119,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- a board: pictures placed by hand. One unit (--u) is a hundredth of the board's width ---------- */
-.board { position: relative; container-type: inline-size; }
+.board { position: relative; container-type: inline-size; width: min(100%, 100 * var(--vw)); margin-inline: auto; }
 .sheet { --u: 1cqw; position: relative; height: calc(var(--bh, 60) * var(--u)); }
 .p {
   position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: var(--r, 0deg);
@@ -131,7 +134,7 @@ button { font: inherit; color: inherit; }
 .on .p { will-change: transform; }
 .cut { filter: var(--drop); }
 .late { animation: none !important; opacity: 0 !important; }   /* a first-screen picture that has not arrived yet */
-.pinned::after { content: ""; position: absolute; z-index: 2; left: 46%; top: -12px; width: clamp(22px, 2.6vw, 40px); aspect-ratio: 1; background: url(img/pin.svg) center / contain no-repeat; pointer-events: none; }
+.pinned::after { content: ""; position: absolute; z-index: 2; left: 46%; top: -12px; width: clamp(22px, 2.6 * var(--vw), 40px); aspect-ratio: 1; background: url(img/pin.svg) center / contain no-repeat; pointer-events: none; }
 
 /* cloth cut with pinking shears on all four sides */
 .swatch {
@@ -164,7 +167,7 @@ button { font: inherit; color: inherit; }
 .piece > .woven { inset: auto; left: 50%; bottom: 14%; width: max-content; max-width: 88%; height: auto; translate: -50% 0; }
 .woven {   /* a little woven label, stitched on */
   display: block; padding: .5em .9em .36em; background: var(--wl, var(--aubergine)); color: var(--wt, var(--marigold));
-  font: 650 clamp(.95rem, .74rem + .55vw, 1.28rem)/1 var(--text); text-align: center;
+  font: 650 clamp(.95rem, .74rem + .55 * var(--vw), 1.28rem)/1 var(--text); text-align: center;
   outline: 1.5px dashed color-mix(in srgb, currentColor 65%, transparent); outline-offset: -5px; transition: scale .4s var(--spring);
 }
 @media (hover: hover) {
@@ -196,7 +199,7 @@ button { font: inherit; color: inherit; }
   background:
     linear-gradient(currentColor 0 0) 0 / calc(var(--p, 1) * 104% - 2%) 4px no-repeat,
     repeating-linear-gradient(90deg, currentColor 0 16px, transparent 16px 28px) 0 / 100% 4px; }
-.snip svg { position: absolute; top: 50%; left: calc(var(--p, 1) * 104% - 2%); width: clamp(64px, 7.4vw, 118px); overflow: visible; translate: -50% -50%; filter: var(--drop); }
+.snip svg { position: absolute; top: 50%; left: calc(var(--p, 1) * 104% - 2%); width: clamp(64px, 7.4 * var(--vw), 118px); overflow: visible; translate: -50% -50%; filter: var(--drop); }
 .on .snip svg { will-change: left; }
 .snip .half { transition: none; }
 .snip .half--a { transform: rotate(calc((1 + sin(var(--p, 0) * 70rad)) * -9deg)); }
@@ -230,13 +233,13 @@ button { font: inherit; color: inherit; }
 
 /* a collection page opens on its label, filling the first screen */
 .hero {
-  --side: clamp(8px, 5vw, 92px); --fi: clamp(8px, 1vw, 14px) var(--side); --fw: clamp(18px, 2.5vw, 38px); --fs: min(12.8svh, 7.9vw, 128px);
+  --side: clamp(8px, 5vw, 92px); --fi: clamp(8px, 1vw, 14px) var(--side); --fw: clamp(18px, 2.5 * var(--vw), 38px); --fs: min(12.8svh, 7.9 * var(--vw), 128px);
   --pad: calc(var(--side) + var(--fw) + clamp(6px, 1.2vw, 20px));
-  height: clamp(520px, calc(100svh - 100px), 980px); overflow: hidden;
-  grid-template-columns: minmax(0, 1fr) auto minmax(280px, 33vw) auto minmax(0, 1fr); column-gap: clamp(12px, 1.9vw, 34px);
+  height: clamp(450px, calc(100svh - 100px), 980px); overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) auto minmax(280px, calc(33 * var(--vw))) auto minmax(0, 1fr); column-gap: clamp(12px, 1.9 * var(--vw), 34px);
   padding: calc(var(--fw) + clamp(8px, 1vw, 14px) - 4px) var(--pad) 0;
 }
-.hero .orn { width: clamp(80px, 12.5vw, 190px); top: calc(var(--fw) + 10px); left: calc(var(--side) + var(--fw) - 4px); }
+.hero .orn { width: clamp(80px, 12.5 * var(--vw), 190px); top: calc(var(--fw) + 10px); left: calc(var(--side) + var(--fw) - 4px); }
 .hero .orn--r { left: auto; right: calc(var(--side) + var(--fw) - 4px); }
 .hero .fig--colour { opacity: 1; }
 .hero .window { transform: translateY(calc((var(--p, .5) - .5) * -90px)); }
@@ -364,18 +367,18 @@ a[data-view] { color: inherit; cursor: zoom-in; }
 @media (prefers-reduced-motion: no-preference) { .viewer[open] img { animation: show .45s var(--glide); } @keyframes show { from { opacity: 0; scale: .92; } } }
 
 /* ---------- closing label ---------- */
-.contact { text-align: center; padding-block: clamp(26px, 4vw, 60px); overflow: hidden; }
-.contact__card { position: relative; max-width: 1320px; margin-inline: auto; padding: clamp(84px, 11vw, 160px) clamp(30px, 6vw, 90px) clamp(80px, 9vw, 130px); --fi: 0px; --fw: clamp(18px, 2.5vw, 36px); --frame: url(img/frame-gold.webp); }
-.contact .orn { color: var(--marigold); width: clamp(70px, 12vw, 170px); top: calc(var(--fw) + 4px); left: calc(var(--fw) + 4px); }
+.contact { text-align: center; padding-block: clamp(26px, 4 * var(--vw), 60px); overflow: hidden; }
+.contact__card { position: relative; max-width: 1320px; margin-inline: auto; padding: clamp(84px, 11 * var(--vw), 160px) clamp(30px, 6vw, 90px) clamp(80px, 9 * var(--vw), 130px); --fi: 0px; --fw: clamp(18px, 2.5 * var(--vw), 36px); --frame: url(img/frame-gold.webp); }
+.contact .orn { color: var(--marigold); width: clamp(70px, 12 * var(--vw), 170px); top: calc(var(--fw) + 4px); left: calc(var(--fw) + 4px); }
 .contact .orn--r { left: auto; right: calc(var(--fw) + 4px); }
-.banner { position: relative; z-index: 2; display: inline-block; color: var(--plum); font-size: clamp(2.2rem, 1rem + 7vw, 7rem); }
+.banner { position: relative; z-index: 2; display: inline-block; color: var(--plum); font-size: clamp(2.2rem, 1rem + 7 * var(--vw), 7rem); }
 .banner span { display: block; padding: .22em .55em .16em; background: var(--marigold); }
 .banner::before, .banner::after { content: ""; position: absolute; z-index: -1; top: .16em; width: .95em; height: 100%; background: #e2b53d; }
 .banner::before { right: calc(100% - .28em); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
 .banner::after { left: calc(100% - .28em); clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
-.contact__mail { position: relative; z-index: 4; display: grid; justify-items: center; gap: 18px; margin: clamp(30px, 4vw, 56px) auto 26px; }
-.contact__mail a { font: 400 clamp(1.25rem, .7rem + 2.5vw, 2.6rem)/1.15 var(--display); color: var(--marigold); overflow-wrap: anywhere; }
+.contact__mail { position: relative; z-index: 4; display: grid; justify-items: center; gap: 18px; margin: clamp(30px, 4 * var(--vw), 56px) auto 26px; }
+.contact__mail a { font: 400 clamp(1.25rem, .7rem + 2.5 * var(--vw), 2.6rem)/1.15 var(--display); color: var(--marigold); overflow-wrap: anywhere; }
 .contact__links { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 30px; }
-.contact__walk { position: absolute; z-index: 3; bottom: calc(-1 * clamp(26px, 4vw, 60px)); right: 1%; width: clamp(92px, 17vw, 250px); filter: var(--drop); pointer-events: none; }
+.contact__walk { position: absolute; z-index: 3; bottom: calc(-1 * clamp(26px, 4 * var(--vw), 60px)); right: 1%; width: clamp(92px, 17 * var(--vw), 250px); filter: var(--drop); pointer-events: none; }
 .contact__walk--l { right: auto; left: 0; }
 @media (max-width: 1100px) { .contact__card { padding-bottom: clamp(250px, 34vw, 340px); } .contact__walk { width: clamp(118px, 17vw, 180px); right: 6%; } .contact__walk--l { left: 6%; } }

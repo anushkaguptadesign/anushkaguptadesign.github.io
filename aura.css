@@ -29,11 +29,11 @@
 :where(.harvest main) .field { padding: 0; }
 
 /* ---------- 1. cover ---------- */
-.hero.aura { --fs: min(11.7svh, 7.4vw, 118px); --fh: 104%; }
+.hero.aura { --fs: min(11.4svh, 7.4 * var(--vw), 118px); --fh: 104%; }
 .hero.aura .window { height: calc(100% + 64px); }
 .hero.aura .stack { margin-top: -10px; }
 /* a harvest piled up in the corners, like on a fruit crate label: Anushka's own embroidered fruit, cut out */
-.pile { position: absolute; z-index: 4; bottom: 0; width: 25vw; height: 20vw; transform: translateY(calc((var(--p, .5) - .5) * var(--f) * 1vw)); }
+.pile { position: absolute; z-index: 4; bottom: 0; width: calc(25 * var(--vw)); height: calc(20 * var(--vw)); transform: translateY(calc((var(--p, .5) - .5) * var(--f) * 1vw)); }
 .hero.aura.on .window, .hero.aura.on .pile, .essence.on .essence__say span { will-change: transform; }
 .pile--l { left: calc(var(--side) - 1vw); } .pile--r { right: calc(var(--side) - 1vw); }
 .pile img { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: calc(var(--w) * 1%); rotate: var(--r); filter: var(--drop); transition: translate .45s var(--spring), rotate .45s var(--spring); }
@@ -57,7 +57,7 @@
 }
 
 /* ---------- 2. the line ---------- */
-.harvest .essence { overflow-x: clip; padding-block: clamp(70px, 9vw, 150px) clamp(50px, 5vw, 90px); }
+.harvest .essence { overflow-x: clip; padding-block: clamp(60px, 9 * var(--vw), 150px) clamp(44px, 5 * var(--vw), 90px); }
 .essence .chalk { filter: invert(1); transition: none; transform: translateY(calc((.5 - var(--p, .5)) * var(--f, 0) * var(--u))) rotate(calc((var(--p, .5) - .5) * var(--f, 0) * 3.4deg)); }
 .essence__say { position: absolute; inset: 0; z-index: 3; max-width: none; pointer-events: none; }
 .essence__say span { position: absolute; font-size: calc(9 * var(--u)); line-height: 1; white-space: nowrap; transform: translateX(calc(var(--from) * (1 - clamp(0, var(--p, 1) * 4 - .35, 1)) * 34 * var(--u))); }
@@ -141,7 +141,7 @@
 }
 
 /* ---------- 4. drawn, then stitched: scissors cut the drawing away while the card crosses the screen ---------- */
-.harvest .drawn { overflow-x: clip; padding-block: clamp(54px, 6vw, 100px) clamp(40px, 4vw, 70px); }
+.harvest .drawn { overflow-x: clip; padding-block: clamp(54px, 6 * var(--vw), 100px) clamp(40px, 4 * var(--vw), 70px); }
 .drawn__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .drawn__thread path { fill: none; stroke: #fff1e6; stroke-width: 3.5; stroke-dasharray: 17 11; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .drawn__needle { position: absolute; left: calc(59.900 * var(--u)); top: calc(142.800 * var(--u)); width: calc(17 * var(--u)); rotate: -9deg; overflow: visible; filter: var(--drop); }
@@ -177,17 +177,17 @@
 @media (max-width: 760px) { .drawn__say { top: 0; font-size: calc(13.4 * var(--u)); } .drawn__needle { display: none; } }
 
 /* ---------- 5. the strawberry ---------- */
-.grace { z-index: 3; min-height: 74vw; }
-.grace__berry { --bw: min(25vw, 420px); --bh: calc(var(--bw) * 4.7357); position: absolute; z-index: 3; left: 7vw; top: 0; width: var(--bw); height: var(--bh); transform-origin: 50% -20%; rotate: calc(sin(var(--p, 0) * 15rad) * 2.2deg); pointer-events: none; }
+.grace { z-index: 3; min-height: calc(74 * var(--vw)); --off: calc((100vw - 100 * var(--vw)) / 2); }   /* --off: the free space beside the design width */
+.grace__berry { --bw: min(25 * var(--vw), 420px); --bh: calc(var(--bw) * 4.7357); position: absolute; z-index: 3; left: calc(var(--off) + 7 * var(--vw)); top: 0; width: var(--bw); height: var(--bh); transform-origin: 50% -20%; rotate: calc(sin(var(--p, 0) * 15rad) * 2.2deg); pointer-events: none; }
 .grace__berry img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; clip-path: inset(0 0 69.8% 0); }
 .grace__berry i { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: calc(var(--bh) * .1 + 1px); background: url(img/patch-berry.webp) 0 calc(var(--bh) * (-.3 - var(--k) * .1)) / 100% var(--bh) no-repeat; transform-origin: 50% 0; transform: skewX(calc(sin(var(--p, 0) * 26rad - var(--k) * .75rad) * 4.4deg)); }
 .grace__berry > i { top: 30%; }
 .on .grace__berry, .on .grace__berry i { will-change: transform; }
-.grace__say { position: absolute; left: 39vw; top: 6vw; width: 5.2em; font-size: 10.6vw; line-height: .88; color: #7d0a2b; }
-.grace .matches { position: absolute; z-index: 4; right: 5vw; bottom: 0; width: 55vw; border-bottom: 0; padding-top: 3.4vw; }
+.grace__say { position: absolute; left: calc(var(--off) + 39 * var(--vw)); top: calc(6 * var(--vw)); width: 5.2em; font-size: calc(10.6 * var(--vw)); line-height: .88; color: #7d0a2b; }
+.grace .matches { position: absolute; z-index: 4; right: calc(var(--off) + 5 * var(--vw)); bottom: 0; width: calc(55 * var(--vw)); border-bottom: 0; padding-top: calc(3.4 * var(--vw)); }
 .grace .matches li { translate: 0 calc((1 - clamp(0, (var(--p, 1) - .3 - var(--k) * .025) / .16, 1)) * 100%); }
-.grace .matches .head { width: 6.6vw; }
-.grace .matches .stick { width: 4.1vw; height: 24vw; font-size: clamp(1rem, 1.75vw, 1.9rem); }
+.grace .matches .head { width: calc(6.6 * var(--vw)); }
+.grace .matches .stick { width: calc(4.1 * var(--vw)); height: calc(24 * var(--vw)); font-size: clamp(1rem, 1.75 * var(--vw), 1.9rem); }
 @media (max-width: 760px) {
   .grace { min-height: 238vw; }
   .grace__say { left: 5vw; right: auto; top: 11vw; width: auto; font-size: 16.8vw; }
@@ -202,7 +202,7 @@
 
 /* ---------- 6. the drawing ---------- */
 .sketch { --field: #ffe3d3; background: #ffe3d3; }
-.sketch__stage { position: relative; height: calc(100svh - var(--bar-h)); min-height: 520px; overflow: hidden; }
+.sketch__stage { position: relative; height: calc(100svh - var(--bar-h)); min-height: 440px; overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .js .sketch { height: 300svh; }
   .js .sketch__stage { position: sticky; top: var(--bar-h); }
@@ -217,7 +217,7 @@
 .sketch__threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sketch__threads path { fill: none; stroke: var(--jalapeno); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1px - 1px * clamp(0, (var(--p, 1) - var(--a)) / .08, 1)); }
 .sketch__threads .slim { display: none; }
-.note { --t: clamp(0, calc((var(--p, 1) - var(--a)) / .035), 1); position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: -50% -10px; width: min-content; padding: 1.05em .8em .7em; background: #fff; color: #7d0a2b; font: 400 clamp(1.25rem, .7rem + 1.3vw, 2.1rem)/1 var(--display); text-align: center; rotate: var(--r, 0deg); scale: var(--t); transform-origin: 50% 0; box-shadow: 0 5px 0 rgb(20 10 20 / .16); }
+.note { --t: clamp(0, calc((var(--p, 1) - var(--a)) / .035), 1); position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: -50% -10px; width: min-content; padding: 1.05em .8em .7em; background: #fff; color: #7d0a2b; font: 400 clamp(1.25rem, .7rem + 1.3 * var(--vw), 2.1rem)/1 var(--display); text-align: center; rotate: var(--r, 0deg); scale: var(--t); transform-origin: 50% 0; box-shadow: 0 5px 0 rgb(20 10 20 / .16); }
 .note::before { content: ""; position: absolute; left: 50%; top: -14px; width: 34px; aspect-ratio: 1; translate: -50% 0; background: url(img/pin.svg) center / contain no-repeat; }
 @media (max-aspect-ratio: 11/10) {
   .sketch__threads .wide { display: none; } .sketch__threads .slim { display: block; }
@@ -226,7 +226,7 @@
 }
 
 /* ---------- 7. the outfit ---------- */
-.harvest .outfit { overflow-x: clip; padding-block: clamp(50px, 6vw, 100px) clamp(40px, 4vw, 70px); }
+.harvest .outfit { overflow-x: clip; padding-block: clamp(50px, 6 * var(--vw), 100px) clamp(40px, 4 * var(--vw), 70px); }
 .outfit .on, .fruit.on { will-change: transform; }
 :where(.outfit) .piece, :where(.outfit) .cut { filter: none; }
 .outfit .piece__edge, .outfit .cut > img, .snap svg { filter: var(--drop); }
@@ -246,10 +246,10 @@
 .twirl img + img { position: absolute; left: -7%; bottom: 0; width: 114%; max-width: none; rotate: y 180deg; }
 
 /* ---------- 8. next box ---------- */
-.harvest .nextbox { overflow-x: clip; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4vw; padding: clamp(60px, 8vw, 130px) var(--gut) clamp(90px, 10vw, 160px); }
-.nextbox h2 { width: 2.4em; font-size: clamp(4rem, 11vw, 11rem); line-height: .84; }
+.harvest .nextbox { overflow-x: clip; display: grid; grid-template-columns: auto minmax(0, calc(62 * var(--vw))); justify-content: center; align-items: center; gap: calc(4 * var(--vw)); padding: clamp(60px, 8 * var(--vw), 130px) var(--gut) clamp(80px, 10 * var(--vw), 160px); }
+.nextbox h2 { width: 2.4em; font-size: clamp(4rem, 11 * var(--vw), 11rem); line-height: .84; }
 .nextbox h2 { transform: translateX(calc((1 - clamp(0, var(--p, 1) * 2.6 - .2, 1)) * -40vw)); }
 .nextbox__lot { rotate: 2deg; transform: translateX(calc((1 - clamp(0, var(--p, 1) * 2.6 - .2, 1)) * 50vw)); }
 .nextbox__lot .petal { --fh: 108%; }
-.nextbox__lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8vw, 1.6rem); padding-inline: 1.3em; }
+.nextbox__lot .woven { position: absolute; z-index: 5; left: 50%; bottom: -14px; translate: -50% 0; font-size: clamp(1.1rem, .8rem + .8 * var(--vw), 1.6rem); padding-inline: 1.3em; }
 @media (max-width: 760px) { .harvest .nextbox { grid-template-columns: minmax(0, 1fr); gap: 30px; } .nextbox h2 { width: auto; font-size: 21vw; } }
