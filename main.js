@@ -6,7 +6,18 @@
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const clamp = (n) => Math.min(1, Math.max(0, n));
 
-  /* ---------- arrivals: [data-in] gets .in once it is on screen; neighbours follow one after another ---------- */
+  /* ---------- how fast is the visitor? More than two screens a second counts as quick ---------- */
+  let quick = false;
+  let was = { y: scrollY, t: 0 };
+  addEventListener('scroll', () => {
+    const t = performance.now();
+    if (t - was.t < 80) return;
+    quick = t - was.t < 400 && Math.abs(scrollY - was.y) / (t - was.t) > innerHeight * 0.002;
+    was = { y: scrollY, t };
+  }, { passive: true });
+
+  /* ---------- arrivals: [data-in] gets .in once it is on screen; neighbours follow one after another.
+     For a quick visitor they arrive at once and faster (.quick), so nobody scrolls past an empty spot ---------- */
   const arrivals = $$('[data-in]');
   if (calm || !('IntersectionObserver' in window)) arrivals.forEach((el) => el.classList.add('in'));
   else {
@@ -15,6 +26,7 @@
       list.forEach((e) => {
         if (!e.isIntersecting) return;
         if (!e.target.style.getPropertyValue('--i')) e.target.style.setProperty('--i', n++);
+        e.target.classList.toggle('quick', quick);
         e.target.classList.add('in');
         seen.unobserve(e.target);
       });
@@ -24,9 +36,11 @@
 
   /* ---------- scenes: [data-scene="pass"] counts 0 to 1 while an element crosses the screen,
      [data-scene="pin"] counts 0 to 1 while its sticky stage is held. The number is eased, so motion stays smooth.
+     A held scene is complete a little before the stage lets go (HOLD), so there is a moment to look at it.
      A scene also carries the class .on while it is near the screen: moving pieces get their own layer only then.
      A scene marked data-quiet does not use --p: its track (sideways run) or its drifting .p pieces are moved directly,
      which is much lighter on phones when nothing else inside needs the number. ---------- */
+  const HOLD = 0.92;
   const scenes = calm ? [] : $$('[data-scene]').map((el) => ({
     el, pin: el.dataset.scene === 'pin', now: null, last: '', on: false,
     run: el.classList.contains('run'), track: 'quiet' in el.dataset ? el.querySelector('.run__track') : null,
@@ -59,7 +73,7 @@
       if (near !== s.on) { s.on = near; s.el.classList.toggle('on', near); }
       if (r.bottom < -90 || r.top > vh + 90) { s.now = null; return; }
       if (s.run && !s.el.classList.contains('live')) return;
-      const goal = clamp(s.pin ? -(r.top - 58) / Math.max(1, r.height - vh) : (vh - r.top) / (vh + r.height));
+      const goal = clamp(s.pin ? -(r.top - 58) / Math.max(1, r.height - vh) / HOLD : (vh - r.top) / (vh + r.height));
       s.now = s.now === null ? goal : s.now + (goal - s.now) * ease;
       if (Math.abs(goal - s.now) > 0.0004) busy = true; else s.now = goal;
       const text = s.now.toFixed(4);
@@ -90,7 +104,7 @@
     if (!run.classList.contains('live') || !e.target.matches(':focus-visible')) return;
     const track = run.querySelector('.run__track');
     const x = e.target.getBoundingClientRect().left - track.getBoundingClientRect().left - innerWidth * 0.2;
-    scrollTo({ top: run.offsetTop - 58 + clamp(x / Math.max(1, track.scrollWidth - innerWidth)) * (run.offsetHeight - innerHeight), behavior: 'auto' });
+    scrollTo({ top: run.offsetTop - 58 + clamp(x / Math.max(1, track.scrollWidth - innerWidth)) * (run.offsetHeight - innerHeight) * HOLD, behavior: 'auto' });
   }));
 
   /* pictures that wait at the side of a sideways scene are fetched as soon as the scene comes near, so nothing slides in empty */
@@ -103,8 +117,22 @@
     $$('.run, .walk, .rail').forEach((el) => soon.observe(el));
   }
 
-  /* ---------- pieces on a [data-table] can be picked up and moved ---------- */
-  if (mouse) {
+  /* once the first screen is there, all other pictures are fetched too, nearest first and six at a time, so they are
+     ready before the visitor gets to them. Not for visitors whose browser is set to save data. */
+  if (!navigator.connection?.saveData) addEventListener('load', () => setTimeout(() => {
+    const wait = $$('img[loading="lazy"]').map((img) => ({ img, far: Math.abs(img.getBoundingClientRect().top) })).sort((a, b) => a.far - b.far).map((d) => d.img);
+    const next = () => {
+      const img = wait.shift();
+      if (!img) return;
+      if (img.complete && img.naturalWidth) { next(); return; }
+      img.addEventListener('load', next, { once: true });
+      img.addEventListener('error', next, { once: true });
+      img.loading = 'eager';
+    };
+    for (let i = 0; i < 6; i++) next();
+  }, 150));
+
+  /* ---------- pieces on a [data-table] can be picked up and moved ---------- */  if (mouse) {
     let top = 10;
     $$('[data-table]').forEach((table) => {
       table.addEventListener('dragstart', (e) => e.preventDefault());
@@ -198,6 +226,11 @@
       const a = group[at];
       const text = a.dataset.caption || a.querySelector('img')?.alt || '';
       const next = img.cloneNode();
+      const small = a.querySelector('img');                       // the picture on the page stands in until the large one is here
+      if (small) {
+        next.className = 'lq';
+        next.style.setProperty('--lq', small.naturalWidth ? `url("${small.currentSrc}")` : small.style.getPropertyValue('--lq'));
+      }
       next.src = a.href;
       next.alt = text;
       dlg.querySelector('img').replaceWith(next);

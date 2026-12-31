@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+/* a soft preview leaves as soon as the real picture can be drawn */
+document.addEventListener('load', (e) => {
+  const i = e.target, off = () => i.classList.remove('lq');
+  if (!i.classList?.contains('lq')) return;
+  Math.abs(i.getBoundingClientRect().top) < 2 * innerHeight ? i.decode().then(off, off) : off();
+}, true);
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -67,7 +76,7 @@
 </header>
 <main id="main">
 <section class="field on-jalapeno lost">
-  <img src="/img/patch-berry.webp" width="333" height="1577" alt="">
+  <img class="lq" style="--lq:url(data:image/webp;base64,UklGRioBAABXRUJQVlA4WAoAAAAQAAAABwAAIwAAQUxQSIYAAAARX6CgbSM3dhT2vvuPiADVDk9a+gin1bYty8uDVdf0yTnkXxP22wCQGUQbleYDEKnOu91vM0T0fxBovyH6PnBnHvyYR3/mXeyQiHv5ZB4cmSvBbVUMojks14MaGjEPVsdA0JFYVBS8mJECGNVYJ9ZC3dMQhgUhDAhDQHg5CsIQlCIIiZogElZQOCB+AAAAcAMAnQEqCAAkAD7dYKVOKKWjIiqsARAbiWZocEYACL2tfQwAAP3iZ7wD1Y/6wHib/QwfPbhEbagYVLI5YGQ6TtIgcvx/vcq9/9QT7+7L5OmTSlJeymPFUWcFBzrItqNrizIGGDs+6CgTHJADlL/lP+nq7JtT06Y/voXcAAAA)" src="/img/patch-berry.webp" width="333" height="1577" alt="">
   <h1>A loose thread</h1>
   <a class="ribbon" href="/index.html" style="--rb:var(--marigold);--rt:var(--aubergine)">Back to the table</a>
 </section>
@@ -87,8 +96,8 @@
       <a class="link" href="https://www.linkedin.com/in/anushkaguptadesign/">LinkedIn</a>
       <button class="ribbon" type="button" data-copy="foranushkag@gmail.com" style="--rb:var(--marigold);--rt:var(--aubergine)">Copy email</button>
     </div>
-    <img class="contact__walk contact__walk--l" data-in="left" src="/img/cut-petal.webp" srcset="/img/cut-petal-s.webp 420w, /img/cut-petal.webp 720w" sizes="(max-width:760px) 118px, min(17vw, 250px)" width="720" height="1392" alt="" loading="lazy">
-    <img class="contact__walk" data-in="right" src="/img/cut-aura-back.webp" width="355" height="746" alt="" loading="lazy">
+    <img style="--lq:url(data:image/webp;base64,UklGRtYBAABXRUJQVlA4WAoAAAAQAAAAEgAAIwAAQUxQSLAAAAARX6CgbRs2VgxnV1tEBC7c3PksAW5t26qV9d0/xE5OCZ4yaMIyJ/857jTgkbvcXd4+99cQ0f8JALhaI/uvcjQv1aJzqRF9Sa1gMElTwYSkXrAkSRU7t2G7tkV7s6M+ZNdBCTgPisC8HeE2ZBNWsXmr2lIf51axLysBE8nKwK18EiZS8FjgW3GDv0yPnYyq/GTqLP0HRwVYCkoAq0laJ/zVQiH6VpX4V41M0nBm96EOAFZQOCAAAQAAMAYAnQEqEwAkAD7dZqVPKKWjIiqqARAbiWgAzflAFYB7hB5CHVVq3g9Ruj/3lUz9C7/IAtFXKtfuAAD8XXUcD1gfakjwcAyA0498rb1H7TlAEG65f2i/eTSm3tv4RzSn8JqsM7X9lpgxHmdSVeTrGseYd71fkTSb3himpFLx9eX//9Mdvevam2ZmplZLID593S2iFx1jIS9hRzVTgqz/4ogxjMUVqQcZd+Or7acURTpniXNoQgh5AYu3iYu5jne29mSsCJwd4H3tGvz5FwXiQiltGVrsYPubH1clemP2CxK1U+ifoAStA79qGrmX2APnGdDq19mBEnz/qkJAAAAAAA==)" class="lq contact__walk contact__walk--l" data-in="left" src="/img/cut-petal.webp" srcset="/img/cut-petal-s.webp 420w, /img/cut-petal.webp 720w" sizes="(max-width:760px) 118px, min(17vw, 250px)" width="720" height="1392" alt="" loading="lazy">
+    <img style="--lq:url(data:image/webp;base64,UklGRrQBAABXRUJQVlA4WAoAAAAQAAAAEAAAIwAAQUxQSKEAAAARX6AgbQMWTsRfRASSeq7OAYq1bcuiG5dk0bsnMl2ne/fulUMad1kDDu/y3uefNUT0fwKAo3EYubCU2lhNrW1XrWwilmafrm1mFgG6LhGUBHZcCrhwaeDPFYCp6wEzdwws3ARYuk9g5ewfIVgEzQWwFGHYiBhtkwnuVJqpKrBWvaBLqmvxCSthIbYqkjEdbwckMluV4l4lqT67PJB5H3dyAABWUDgg7AAAANAGAJ0BKhEAJAA+3WKoUCilI6KquAoBEBuJZAC/a9lBf8gxQAQSq3Hq/gOXuA7mmiEokLQtoez5XacxZ87W4AD+ry652zypqWPvATdjU6PfKtO+ili2dHFykQIa17lbExfrMnguuP9MYp5ZIpeVcc+pkSYLO7xNV/0J3ePMi38xGkv8YCRc/vq43c9Y5kGlrWsIbn/puDtgSLmwslhiyLLDdq5Txa0IDCUuXKhTpVM3eiamEB/o8E7S8Fp/1yHT7KMWE4X8Fpe/EEDfeyQmVcCG2AcTjjO6+NBhnZ0h9BqrqX8rQBX8S4hQggAA)" class="lq contact__walk" data-in="right" src="/img/cut-aura-back.webp" width="355" height="746" alt="" loading="lazy">
   </div>
 </footer>
 <script src="/main.js" defer></script>

@@ -127,7 +127,7 @@
 .me__arch .arch-photo { border: 0; }
 .me__arch::before { content: ""; position: absolute; inset: 1.4% 5% -3.4% -5%; background: var(--plum); clip-path: url(#pp-arch); }
 .me__arch .arch-photo { position: relative; }
-.me__arch img { object-position: 42% 100%; }
+.me__arch img { --lqp: 42% 100%; object-position: 42% 100%; }
 .me__say { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
 .me__say h2 { font-size: calc(7.6 * var(--u)); }
 .me__say p { margin-top: calc(2 * var(--u)); font: 400 calc(2.5 * var(--u))/1.12 var(--display); max-width: 13em; }

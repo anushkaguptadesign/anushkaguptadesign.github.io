@@ -155,7 +155,7 @@
 .fruit label::before { content: ""; position: absolute; inset: 1%; box-shadow: 0 5px 8px rgb(20 10 20 / .42); }
 .fruit__paper, .fruit__half { position: absolute; inset: 0; background: var(--cream); }
 .fruit__paper { clip-path: polygon(.6% 1%, 31% 0, 68% 1.1%, 99.4% .3%, 100% 34%, 98.900% 71%, 99.700% 99.200%, 63% 100%, 28% 98.800%, .4% 99.800%, 1.200% 64%, 0 30%); }
-.fruit__paper img, .fruit__half img { position: absolute; left: 2.6%; top: 2.6%; width: 94.8%; height: 94.8%; background: #d6c9e6; }   /* a picture that arrives late looks like plain lilac cloth, not like an empty sheet */
+.fruit__paper img, .fruit__half img { position: absolute; left: 2.6%; top: 2.6%; width: 94.8%; height: 94.8%; }
 .fruit__cut { position: absolute; inset: 0; pointer-events: none; /* fallen halves lie unseen over the next card and must not catch its clicks */ filter: drop-shadow(0 calc(var(--fall) * 14px) calc(3px + var(--fall) * 9px) rgb(20 10 20 / .35)); }
 .fruit__half {
   clip-path: polygon(.6% 1%, 31% 0, 68% 1.1%, 99.4% .3%, 100% 34%, 76% 43%, 55% 47%, 37% 57%, 18% 55%, .8% 61%, 0 30%);
@@ -233,12 +233,12 @@
 .snap { cursor: zoom-in; }
 .snap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .snap polygon { fill: var(--cream); stroke: var(--cream); stroke-width: calc(1.5 * var(--u)); stroke-linejoin: bevel; vector-effect: non-scaling-stroke; }
-.snap img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+.snap img { --lqs: cover; position: relative; width: 100%; height: 100%; object-fit: cover; }
 /* only the cut shape reacts, not the empty corners round it */
 .snap--shape, .outfit .piece, .outfit .piece svg { pointer-events: none; }
 .snap--shape img, .snap--shape polygon, .outfit .piece__cloth, .outfit .piece__edge path { pointer-events: auto; }
 /* the garden photo stays cut round the flowers in the viewer too, so that people in the background stay out of it */
-.viewer img[src*="aura-garden"] { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1500/2407; margin: auto; padding: 0; object-fit: cover; clip-path: polygon(22% 0, 19% 13%, 12% 30%, 17% 38.200%, 28.600% 39.600%, 29% 45%, 23% 50%, 20% 66%, 14% 84%, 16% 100%, 88% 100%, 93% 78%, 90% 58%, 90% 47%, 100% 36%, 100% 0); }
+.viewer img[src*="aura-garden"] { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1500/2407; margin: auto; padding: 0; --lqs: cover; object-fit: cover; clip-path: polygon(22% 0, 19% 13%, 12% 30%, 17% 38.200%, 28.600% 39.600%, 29% 45%, 23% 50%, 20% 66%, 14% 84%, 16% 100%, 88% 100%, 93% 78%, 90% 58%, 90% 47%, 100% 36%, 100% 0); }
 .viewer img[src*="cut-aura-back"] { height: min(380px, 100%); margin: auto; }
 .twirl { max-width: 176px; perspective: 900px; }
 .twirl > span { --a: calc(var(--p, 1) * 9.4248rad); --b: calc(var(--a) - sin(2 * var(--a)) * .5rad); position: relative; display: block; transform-style: preserve-3d; rotate: y calc(var(--b) - sin(2 * var(--b)) * .5rad); }   /* turns, but lingers on front and back */
